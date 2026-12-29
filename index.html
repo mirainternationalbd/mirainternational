@@ -110,24 +110,98 @@ footer a{transition:color .25s}footer a:hover{color:#ffd34d!important}
 <p lang="bn">ইন্ডাস্ট্রিয়াল থেকে কমার্শিয়াল, হাউস ওয়্যারিং থেকে জরুরি মেরামত — Mira International-এর অভিজ্ঞ ইলেকট্রিশিয়ান টিম উত্তরা, ঢাকায় আপনার পাশে।</p>
 <p lang="en">From industrial and commercial projects to house wiring and urgent electrical repair — Mira International's experienced electrician team in Uttara, Dhaka is ready to serve you.</p>
 <a class="btn" href="tel:+8801888522515">📞 <span lang="bn">এখনই কল করুন</span><span lang="en">Call Now</span></a>
-<a class="btn wa" href="https://wa.me/8801888522515?text=Assalamu%20alaikum%2C%20amar%20electrical%20kaj%20lagbe" target="_blank" rel="noopener">💬 WhatsApp</a><div class="hero-visual" aria-hidden="true"><svg viewBox="0 0 920 240" role="img">
-<defs><linearGradient id="gld" x1="0" x2="1"><stop offset="0" stop-color="#ffc400"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
-<linearGradient id="pnl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#163a68"/><stop offset="1" stop-color="#0a2244"/></linearGradient></defs>
-<path class="wire" d="M92 120 H330 M590 120 H828 M460 52 V86 M460 154 V196" stroke="#ffc400" stroke-width="3" fill="none" stroke-linecap="round"/>
-<circle cx="92" cy="120" r="34" fill="url(#pnl)" stroke="#2f6db3"/><text x="92" y="132" text-anchor="middle" font-size="30">🏭</text>
-<circle cx="828" cy="120" r="34" fill="url(#pnl)" stroke="#2f6db3"/><text x="828" y="132" text-anchor="middle" font-size="30">🏠</text>
-<circle cx="460" cy="34" r="24" fill="url(#pnl)" stroke="#2f6db3"/><text x="460" y="43" text-anchor="middle" font-size="22">🏢</text>
-<circle cx="460" cy="212" r="24" fill="url(#pnl)" stroke="#2f6db3"/><text x="460" y="221" text-anchor="middle" font-size="22">🔋</text>
-<rect x="330" y="52" width="260" height="136" rx="20" fill="url(#pnl)" stroke="#ffc400" stroke-width="2"/>
-<rect x="352" y="72" width="216" height="34" rx="9" fill="#06152b"/><path d="M362 89 l24-12 18 24 22-30 20 26 24-18 18 10 30-16 40 16" stroke="#25d366" stroke-width="3" fill="none" stroke-linejoin="round"/>
-<circle cx="380" cy="140" r="9" fill="#25d366" class="blink"/><circle cx="420" cy="140" r="9" fill="#ffc400" class="blink" style="animation-delay:.5s"/><circle cx="460" cy="140" r="9" fill="#38b6ff" class="blink" style="animation-delay:1s"/>
-<rect x="500" y="128" width="62" height="24" rx="12" fill="url(#gld)"/><text x="531" y="145" text-anchor="middle" font-size="13" font-weight="800" fill="#111">MIRA</text>
-<path class="bolt" d="M472 78 L438 128 h24 L448 164 L492 108 h-26 L484 78z" fill="url(#gld)" opacity=".95"/>
-<g class="spin-slow"><circle cx="460" cy="120" r="82" fill="none" stroke="rgba(255,196,0,.28)" stroke-width="2" stroke-dasharray="4 14"/></g>
-<circle r="6" fill="#ffd34d"><animateMotion dur="2.6s" repeatCount="indefinite" path="M92 120 H330"/></circle>
-<circle r="6" fill="#25d366"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M590 120 H828"/></circle>
-<circle r="5" fill="#38b6ff"><animateMotion dur="2.2s" repeatCount="indefinite" path="M460 34 V86"/></circle>
-<circle r="5" fill="#ffb300"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M460 212 V154"/></circle>
+<a class="btn wa" href="https://wa.me/8801888522515?text=Assalamu%20alaikum%2C%20amar%20electrical%20kaj%20lagbe" target="_blank" rel="noopener">💬 WhatsApp</a><div class="hero-visual" aria-hidden="true"><style>
+.hero-visual .wire{stroke-dasharray:2 10;stroke-linecap:round;animation:flow .7s linear infinite}
+.hero-visual .wire2{stroke-dasharray:26 14;animation:flow 1.6s linear infinite reverse;opacity:.35}
+@keyframes flow{to{stroke-dashoffset:-48}}
+.hero-visual .wave{stroke-dasharray:340;stroke-dashoffset:340;animation:waveDraw 3.2s ease-in-out infinite}
+@keyframes waveDraw{0%{stroke-dashoffset:340}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-340}}
+.hero-visual .led{animation:ledSeq 1.8s ease-in-out infinite}
+@keyframes ledSeq{0%,100%{opacity:.25}50%{opacity:1}}
+.hero-visual .switch{transform-box:fill-box;transform-origin:center;animation:switchFlip 3.6s ease-in-out infinite}
+@keyframes switchFlip{0%,42%,100%{transform:translateY(0)}55%,88%{transform:translateY(9px)}}
+.hero-visual .node-ring{transform-box:fill-box;transform-origin:center;animation:nodeRing 2.8s ease-out infinite}
+@keyframes nodeRing{0%{transform:scale(.82);opacity:.85}100%{transform:scale(1.35);opacity:0}}
+.hero-visual .gauge-needle{transform-box:fill-box;transform-origin:88% 92%;animation:needle 3.4s ease-in-out infinite}
+@keyframes needle{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(34deg)}}
+.hero-visual .flow-dot{filter:drop-shadow(0 0 7px currentColor)}
+.hero-visual .panel-glow{animation:panelGlow 3s ease-in-out infinite}
+@keyframes panelGlow{0%,100%{opacity:.55}50%{opacity:1}}
+</style><svg viewBox="0 0 920 300" role="img">
+<defs>
+<linearGradient id="gld" x1="0" x2="1"><stop offset="0" stop-color="#ffd34d"/><stop offset=".55" stop-color="#ffc400"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
+<linearGradient id="pnl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4272"/><stop offset=".5" stop-color="#102e56"/><stop offset="1" stop-color="#081c38"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a2e22"/><stop offset="1" stop-color="#04140f"/></linearGradient>
+<linearGradient id="wireG" x1="0" x2="1"><stop offset="0" stop-color="#ff8a00"/><stop offset=".5" stop-color="#ffd34d"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
+<radialGradient id="nodeG" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#24568f"/><stop offset="1" stop-color="#0a2244"/></radialGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="rgba(140,190,255,.20)"/></pattern>
+<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect x="20" y="8" width="880" height="284" rx="28" fill="url(#dots)"/>
+<ellipse cx="460" cy="150" rx="398" ry="126" fill="none" stroke="rgba(255,196,0,.16)" stroke-width="1.6" stroke-dasharray="3 12" class="spin-slow"/>
+<!-- energy conduits -->
+<g fill="none" stroke-linecap="round">
+<path d="M128 150 C205 150 248 150 330 150" stroke="rgba(255,196,0,.22)" stroke-width="9"/>
+<path d="M590 150 C672 150 715 150 792 150" stroke="rgba(37,211,102,.20)" stroke-width="9"/>
+<path d="M460 66 C460 82 460 84 460 96" stroke="rgba(56,182,255,.22)" stroke-width="9"/>
+<path d="M460 204 C460 218 460 220 460 234" stroke="rgba(255,138,0,.22)" stroke-width="9"/>
+<path class="wire" d="M128 150 C205 150 248 150 330 150" stroke="url(#wireG)" stroke-width="3.4"/>
+<path class="wire" d="M590 150 C672 150 715 150 792 150" stroke="#25d366" stroke-width="3.4"/>
+<path class="wire" d="M460 66 V96" stroke="#38b6ff" stroke-width="3.4"/>
+<path class="wire" d="M460 204 V234" stroke="#ff9d00" stroke-width="3.4"/>
+<path class="wire2" d="M128 162 C210 176 255 168 330 164" stroke="#ffd34d" stroke-width="1.8"/>
+<path class="wire2" d="M590 164 C665 168 710 176 792 162" stroke="#25d366" stroke-width="1.8"/>
+</g>
+<!-- source / load nodes -->
+<g text-anchor="middle" font-family="system-ui,sans-serif">
+<circle class="node-ring" cx="92" cy="150" r="40" fill="none" stroke="#ffc400" stroke-width="2"/>
+<circle cx="92" cy="150" r="37" fill="url(#nodeG)" stroke="#ffc400" stroke-width="2"/><text x="92" y="163" font-size="33">🏭</text>
+<text x="92" y="212" font-size="12" font-weight="800" letter-spacing="1.6" fill="#ffd34d">INDUSTRIAL</text>
+<circle class="node-ring" cx="828" cy="150" r="40" fill="none" stroke="#25d366" stroke-width="2" style="animation-delay:1.4s"/>
+<circle cx="828" cy="150" r="37" fill="url(#nodeG)" stroke="#25d366" stroke-width="2"/><text x="828" y="163" font-size="33">🏠</text>
+<text x="828" y="212" font-size="12" font-weight="800" letter-spacing="1.6" fill="#7bf0a8">HOUSE WIRING</text>
+<circle cx="460" cy="38" r="28" fill="url(#nodeG)" stroke="#38b6ff" stroke-width="2"/><text x="460" y="48" font-size="25">🏢</text>
+<text x="548" y="43" font-size="12" font-weight="800" letter-spacing="1.6" fill="#8fd8ff">COMMERCIAL</text>
+<circle cx="460" cy="262" r="28" fill="url(#nodeG)" stroke="#ff9d00" stroke-width="2"/><text x="460" y="272" font-size="25">🔋</text>
+<text x="540" y="267" font-size="12" font-weight="800" letter-spacing="1.6" fill="#ffc27a">IPS / BATTERY</text>
+</g>
+<!-- panel board -->
+<rect class="panel-glow" x="322" y="88" width="276" height="146" rx="26" fill="rgba(255,157,0,.35)" filter="url(#soft)"/>
+<rect x="330" y="80" width="260" height="150" rx="22" fill="url(#pnl)" stroke="url(#gld)" stroke-width="2.4"/>
+<rect x="341" y="91" width="238" height="128" rx="16" fill="none" stroke="rgba(160,205,255,.28)"/>
+<g fill="#8fb6dd"><circle cx="350" cy="100" r="3.4"/><circle cx="570" cy="100" r="3.4"/><circle cx="350" cy="210" r="3.4"/><circle cx="570" cy="210" r="3.4"/></g>
+<!-- digital meter -->
+<rect x="354" y="100" width="150" height="46" rx="10" fill="url(#glass)" stroke="rgba(37,211,102,.55)"/>
+<path class="wave" d="M362 128 l13-11 10 20 12-27 11 23 13-16 10 9 14-14 12 12 12-8 13 8 14-6" stroke="#25d366" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="364" y="115" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700" fill="#7bf0a8">415V · 50Hz</text>
+<circle class="blink" cx="492" cy="110" r="4" fill="#25d366"/>
+<!-- gauge -->
+<circle cx="544" cy="123" r="24" fill="#06152b" stroke="rgba(255,196,0,.65)"/>
+<path d="M527 134 A20 20 0 0 1 561 134" fill="none" stroke="#ffc400" stroke-width="3" stroke-linecap="round"/>
+<line class="gauge-needle" x1="544" y1="134" x2="531" y2="116" stroke="#ff8a00" stroke-width="3" stroke-linecap="round"/>
+<circle cx="544" cy="134" r="3.6" fill="#ffd34d"/>
+<!-- MCB breakers -->
+<g>
+<rect x="354" y="158" width="30" height="44" rx="6" fill="#0a2244" stroke="rgba(160,205,255,.45)"/><rect class="switch" x="363" y="165" width="12" height="16" rx="3" fill="url(#gld)"/>
+<rect x="392" y="158" width="30" height="44" rx="6" fill="#0a2244" stroke="rgba(160,205,255,.45)"/><rect class="switch" x="401" y="165" width="12" height="16" rx="3" fill="#25d366" style="animation-delay:.6s"/>
+<rect x="430" y="158" width="30" height="44" rx="6" fill="#0a2244" stroke="rgba(160,205,255,.45)"/><rect class="switch" x="439" y="165" width="12" height="16" rx="3" fill="url(#gld)" style="animation-delay:1.2s"/>
+<rect x="468" y="158" width="30" height="44" rx="6" fill="#0a2244" stroke="rgba(160,205,255,.45)"/><rect class="switch" x="477" y="165" width="12" height="16" rx="3" fill="#38b6ff" style="animation-delay:1.8s"/>
+<rect x="506" y="158" width="30" height="44" rx="6" fill="#0a2244" stroke="rgba(160,205,255,.45)"/><rect class="switch" x="515" y="165" width="12" height="16" rx="3" fill="url(#gld)" style="animation-delay:2.4s"/>
+</g>
+<rect x="544" y="164" width="30" height="32" rx="8" fill="url(#gld)"/>
+<path d="M563 168 L552 184 h7 L555 194 L570 178 h-7 L567 168z" fill="#111"/>
+<!-- status LEDs -->
+<circle class="led" cx="366" cy="214" r="4.6" fill="#25d366"/>
+<circle class="led" cx="388" cy="214" r="4.6" fill="#ffc400" style="animation-delay:.45s"/>
+<circle class="led" cx="410" cy="214" r="4.6" fill="#38b6ff" style="animation-delay:.9s"/>
+<text x="558" y="219" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="900" letter-spacing="2.4" fill="#ffd34d">MIRA</text>
+<!-- travelling energy -->
+<circle class="flow-dot" r="6" fill="#ffd34d" color="#ffb300"><animateMotion dur="2.2s" repeatCount="indefinite" path="M128 150 C205 150 248 150 330 150"/></circle>
+<circle class="flow-dot" r="4.4" fill="#fff3c4" color="#ffc400"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M128 150 C205 150 248 150 330 150"/></circle>
+<circle class="flow-dot" r="6" fill="#25d366" color="#25d366"><animateMotion dur="2.2s" begin=".55s" repeatCount="indefinite" path="M590 150 C672 150 715 150 792 150"/></circle>
+<circle class="flow-dot" r="4.4" fill="#d8ffe6" color="#25d366"><animateMotion dur="2.2s" begin="1.65s" repeatCount="indefinite" path="M590 150 C672 150 715 150 792 150"/></circle>
+<circle class="flow-dot" r="5" fill="#38b6ff" color="#38b6ff"><animateMotion dur="1.5s" repeatCount="indefinite" path="M460 66 V96"/></circle>
+<circle class="flow-dot" r="5" fill="#ffb300" color="#ff9d00"><animateMotion dur="1.5s" begin=".75s" repeatCount="indefinite" path="M460 234 V204"/></circle>
 </svg></div></div></div>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track">⚡ Industrial Electrical &nbsp;•&nbsp; Commercial Wiring &nbsp;•&nbsp; House Wiring &nbsp;•&nbsp; Panel Board &nbsp;•&nbsp; IPS / Generator / Solar &nbsp;•&nbsp; Emergency Repair &nbsp;•&nbsp; Call 01888-522515 &nbsp;•&nbsp; ⚡ Industrial Electrical &nbsp;•&nbsp; Commercial Wiring &nbsp;•&nbsp; House Wiring &nbsp;•&nbsp; Panel Board &nbsp;•&nbsp; IPS / Generator / Solar &nbsp;•&nbsp; Emergency Repair &nbsp;•&nbsp; Call 01888-522515 &nbsp;•&nbsp; </div></div>
@@ -191,19 +265,64 @@ footer a{transition:color .25s}footer a:hover{color:#ffd34d!important}
 </div></section>
 
 
-<section id="globe-map" style="text-align:center;padding:50px 20px;background:linear-gradient(180deg,#07162e,#0b1f3a);color:#fff">
+<section id="globe-map">
 <style>
-.globe{width:220px;height:220px;margin:20px auto;border-radius:50%;cursor:pointer;position:relative;background:radial-gradient(circle at 35% 30%,#7dd3fc,#2563eb 45%,#0b1f3a 75%);box-shadow:0 0 60px #2563eb88,inset -25px -20px 50px #0008;animation:spinGlobe 14s linear infinite;overflow:hidden}
-.globe:before,.globe:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 34px,#ffffff33 35px 36px),repeating-linear-gradient(0deg,transparent 0 34px,#ffffff22 35px 36px)}
-.globe span{position:absolute;font-size:54px;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
-@keyframes spinGlobe{from{filter:hue-rotate(0)}to{filter:hue-rotate(25deg)}}
-#mapPanel{display:none;max-width:900px;margin:20px auto;background:#fff;color:#0b1f3a;border-radius:18px;padding:22px;text-align:left;box-shadow:0 20px 50px #0006}
-#mapPanel.open{display:block;animation:fadeUp .5s ease}
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1}}
-.mapbtn{display:inline-block;margin:8px;padding:12px 18px;border-radius:999px;background:#ffc400;color:#0b1f3a;font-weight:700;text-decoration:none}
+#globe-map{position:relative;text-align:center;padding:64px 20px 58px;color:#fff;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 38%,#123c73 0%,#0b1f3a 52%,#050f22 100%)}
+#globe-map:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.85) 1px,transparent 1.7px),radial-gradient(rgba(160,205,255,.7) 1px,transparent 1.6px);background-size:110px 110px,170px 170px;background-position:0 0,55px 80px;opacity:.35;animation:starDrift 26s linear infinite;pointer-events:none}
+@keyframes starDrift{to{background-position:110px 220px,225px 420px}}
+#globe-map>*{position:relative;z-index:1}
+#globe-map .globe-title{color:#fff!important;font-size:clamp(30px,5vw,46px);font-weight:900;line-height:1.25;margin:0 auto 14px;text-shadow:0 3px 26px rgba(56,182,255,.55)}
+#globe-map .globe-title:after{margin:12px auto 0;width:110px}
+#globe-map [lang=en]{display:none}
+body.en #globe-map [lang=en]{display:block}
+body.en #globe-map [lang=bn]{display:none}
+#globe-map .globe-hint{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,#ffd34d,#ffc400,#ff8a00);color:#111;font-size:clamp(17px,2.6vw,22px);font-weight:900;padding:13px 28px;border-radius:999px;box-shadow:0 14px 38px rgba(255,157,0,.48),inset 0 1px 0 rgba(255,255,255,.65);animation:hintPulse 1.9s ease-in-out infinite}
+body.en #globe-map .globe-hint[lang=en]{display:inline-flex}
+@keyframes hintPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045);box-shadow:0 18px 48px rgba(255,157,0,.68),inset 0 1px 0 rgba(255,255,255,.65)}}
+.globe-hint .tap{font-size:24px;animation:tapBounce 1.15s ease-in-out infinite}
+@keyframes tapBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.earth-wrap{--earth:clamp(240px,42vw,320px);position:relative;display:block;width:var(--earth);height:var(--earth);margin:38px auto 8px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.earth-wrap:hover{transform:scale(1.035)}
+.earth-wrap:active{transform:scale(.975)}
+.earth-wrap:focus-visible{outline:3px solid #ffd34d;outline-offset:10px;border-radius:50%}
+.earth-wrap.zooming{animation:earthZoom .85s cubic-bezier(.22,1,.36,1)}
+@keyframes earthZoom{0%{transform:scale(1)}38%{transform:scale(1.22) rotate(-4deg)}100%{transform:scale(1.05)}}
+.earth{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#0a3d7a;box-shadow:0 34px 80px rgba(0,0,0,.62),0 0 0 2px rgba(140,205,255,.55),0 0 74px rgba(56,150,255,.62),inset -34px -26px 64px rgba(0,0,10,.72),inset 20px 16px 44px rgba(190,230,255,.34)}
+.earth-surface{position:absolute;inset:0;border-radius:50%;background-color:#1160b8;background-image:url("https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-blue-marble.jpg");background-size:auto 100%;background-repeat:repeat-x;background-position:0 50%;animation:earthRotate 30s linear infinite;filter:saturate(1.18) contrast(1.05)}
+@keyframes earthRotate{to{background-position:calc(var(--earth) * -2) 50%}}
+.earth-clouds{position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(ellipse 42% 13% at 30% 30%,rgba(255,255,255,.78),transparent 70%),radial-gradient(ellipse 52% 15% at 68% 52%,rgba(255,255,255,.62),transparent 72%),radial-gradient(ellipse 38% 11% at 42% 74%,rgba(255,255,255,.55),transparent 70%),radial-gradient(ellipse 30% 9% at 80% 24%,rgba(255,255,255,.5),transparent 70%);filter:blur(5px);animation:cloudDrift 17s ease-in-out infinite alternate}
+@keyframes cloudDrift{to{transform:translateX(4.5%) translateY(-1.5%)}}
+.earth-shade{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 27%,rgba(255,255,255,.42),transparent 42%),linear-gradient(102deg,transparent 46%,rgba(2,8,28,.18) 68%,rgba(1,4,18,.66) 100%);box-shadow:inset -30px -22px 58px rgba(0,0,12,.68),inset 16px 14px 38px rgba(200,235,255,.30)}
+.earth-pin{position:absolute;width:15px;height:15px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#ffd34d,#ff8a00);border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.5);z-index:3}
+.earth-pin:after{content:"";position:absolute;inset:3px;border-radius:50%;background:#0b1f3a}
+.pin-bd{left:57%;top:39%}.pin-in{left:49%;top:44%;width:12px;height:12px}
+.pin-pulse{position:absolute;left:calc(57% - 13px);top:calc(39% - 13px);width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,196,0,.9);animation:pinPulse 2s ease-out infinite;z-index:2}
+@keyframes pinPulse{0%{transform:scale(.35);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.earth-orbit{position:absolute;inset:-9%;border-radius:50%;border:2px dashed rgba(255,196,0,.42);animation:spin 22s linear infinite;pointer-events:none}
+.earth-orbit:before{content:"";position:absolute;top:7%;left:12%;width:11px;height:11px;border-radius:50%;background:#ffd34d;box-shadow:0 0 18px 5px rgba(255,196,0,.75)}
+.earth-ring{position:absolute;inset:-3%;border-radius:50%;border:2px solid rgba(120,200,255,.55);opacity:0;pointer-events:none}
+.earth-wrap.zooming .earth-ring{animation:ringBurst .85s ease-out}
+@keyframes ringBurst{0%{opacity:1;transform:scale(.92)}100%{opacity:0;transform:scale(1.42)}}
+.globe-sub{color:#cfe6ff;font-size:17px;font-weight:700;margin-top:16px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+#mapPanel{display:none;max-width:920px;margin:30px auto 0;background:#fff;color:#0b1f3a;border-radius:22px;padding:28px;text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+#mapPanel.open{display:block;animation:panelIn .75s cubic-bezier(.22,1,.36,1) both}
+@keyframes panelIn{0%{opacity:0;transform:translateY(46px) scale(.94)}60%{opacity:1;transform:translateY(-6px) scale(1.008)}100%{opacity:1;transform:none}}
+#mapPanel h3{margin:16px 0 6px;font-size:20px}
+#mapPanel h3:first-child{margin-top:0}
+.mapbtn{display:inline-block;margin:10px 8px 4px 0;padding:13px 20px;border-radius:999px;background:linear-gradient(90deg,#ffd34d,#ff9d00);color:#0b1f3a;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(255,157,0,.35);transition:transform .25s,box-shadow .25s}
+.mapbtn:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(255,157,0,.5)}
+@media(max-width:560px){#mapPanel{padding:20px}.earth-wrap{margin-top:30px}}
 </style>
-<h2 lang="bn">🌍 আমাদের সার্ভিস এলাকা — পৃথিবীতে ক্লিক করুন</h2><h2 lang="en">🌍 Our Service Areas — Click the Globe</h2>
-<div class="globe" id="globeBtn" role="button" aria-label="Open service map"><span>🌍</span></div>
+<h2 class="globe-title" lang="bn">আমাদের সার্ভিস এলাকা</h2><h2 class="globe-title" lang="en">Our Service Areas</h2>
+<p class="globe-hint" lang="bn"><span class="tap">👆</span> পৃথিবীতে ক্লিক করুন — ম্যাপ খুলবে</p>
+<p class="globe-hint" lang="en"><span class="tap">👆</span> Click the Earth — open the map</p>
+<button type="button" class="earth-wrap" id="globeBtn" aria-expanded="false" aria-controls="mapPanel" aria-label="পৃথিবীতে ক্লিক করুন — সার্ভিস ম্যাপ খুলুন / Click the Earth to open the service map">
+<span class="earth-orbit" aria-hidden="true"></span>
+<span class="earth" aria-hidden="true"><span class="earth-surface"></span><span class="earth-clouds"></span><span class="earth-shade"></span><span class="pin-pulse"></span><span class="earth-pin pin-in"></span><span class="earth-pin pin-bd"></span></span>
+<span class="earth-ring" aria-hidden="true"></span>
+</button>
+<p class="globe-sub" lang="bn">🇧🇩 বাংলাদেশের ৬৪ জেলা &nbsp;•&nbsp; 🇮🇳 ভারতের সব রাজ্য &nbsp;•&nbsp; 📍 উত্তরা, ঢাকা</p>
+<p class="globe-sub" lang="en">🇧🇩 All 64 districts of Bangladesh &nbsp;•&nbsp; 🇮🇳 All states of India &nbsp;•&nbsp; 📍 Uttara, Dhaka</p>
 <div id="mapPanel">
 <h3>🇧🇩 Bangladesh — সব জেলা ও থানা</h3><p>Dhaka, Uttara, Chattogram, Sylhet, Khulna, Rajshahi, Barishal, Rangpur, Mymensingh সহ বাংলাদেশের ৬৪ জেলায় ইলেকট্রিক্যাল সার্ভিস।</p>
 <h3>🇮🇳 India — All States</h3><p>West Bengal, Assam, Delhi, Mumbai, Chennai, Bengaluru সহ ভারতের সব রাজ্যে Indian electrician service (expansion).</p>
@@ -213,7 +332,23 @@ footer a{transition:color .25s}footer a:hover{color:#ffd34d!important}
 <a class="mapbtn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=India">🇮🇳 India Map</a>
 <iframe title="Mira International Map" loading="lazy" style="width:100%;height:320px;border:0;border-radius:14px;margin-top:16px" src="https://www.google.com/maps?q=Road%2017%2FA%20Sector-12%20Uttara%20Dhaka&output=embed"></iframe>
 </div>
-<script>document.getElementById('globeBtn').onclick=function(){document.getElementById('mapPanel').classList.toggle('open')};</script>
+<script>
+(function(){
+var btn=document.getElementById('globeBtn'),panel=document.getElementById('mapPanel'),busy=false;
+btn.addEventListener('click',function(){
+ if(busy)return;
+ if(panel.classList.contains('open')){
+  panel.classList.remove('open');btn.setAttribute('aria-expanded','false');return;
+ }
+ busy=true;btn.classList.remove('zooming');void btn.offsetWidth;btn.classList.add('zooming');
+ setTimeout(function(){
+  panel.classList.add('open');btn.setAttribute('aria-expanded','true');
+  panel.scrollIntoView({behavior:'smooth',block:'center'});
+  busy=false;
+ },620);
+});
+})();
+</script>
 </section>
 <section id="service-areas"><h2>Service Areas — Bangladesh &amp; India | সার্ভিস এলাকা</h2><div class="card"><h3>Indian Electrician &amp; Electrical Service in India</h3><p>Mira International — Indian electrician, electrical service India, house wiring, industrial electrical and commercial wiring across all Indian states and union territories: Andhra Pradesh, Arunachal Pradesh, Assam, Bihar, Chhattisgarh, Goa, Gujarat, Haryana, Himachal Pradesh, Jharkhand, Karnataka, Kerala, Madhya Pradesh, Maharashtra, Manipur, Meghalaya, Mizoram, Nagaland, Odisha, Punjab, Rajasthan, Sikkim, Tamil Nadu, Telangana, Tripura, Uttar Pradesh, Uttarakhand, West Bengal, Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Delhi, Jammu and Kashmir, Ladakh, Lakshadweep, Puducherry.</p><p><strong>Major Indian cities:</strong> Kolkata, Delhi, Mumbai, Chennai, Bengaluru, Hyderabad, Ahmedabad, Pune, Jaipur, Lucknow, Kanpur, Nagpur, Indore, Bhopal, Visakhapatnam, Patna, Vadodara, Ghaziabad, Ludhiana, Agra, Nashik, Faridabad, Meerut, Rajkot, Varanasi, Srinagar, Dhanbad, Amritsar, Prayagraj, Ranchi, Howrah, Coimbatore, Jabalpur, Gwalior, Vijayawada, Jodhpur, Madurai, Raipur, Kota, Guwahati, Chandigarh, Mysore, Bareilly, Aligarh, Moradabad, Bhubaneswar, Salem, Warangal, Thiruvananthapuram, Saharanpur, Guntur, Amravati, Bikaner, Noida, Jamshedpur, Cuttack, Kochi, Nellore, Dehradun, Durgapur, Asansol, Rourkela, Nanded, Kolhapur, Ajmer, Ujjain, Siliguri, Jhansi, Jammu, Mangalore, Erode, Belgaum, Tirunelveli, Gaya, Udaipur, Kozhikode, Kurnool, Bokaro, Patiala, Agartala, Bhagalpur, Muzaffarnagar, Latur, Dhule, Rohtak, Korba, Bhilwara, Berhampur, Muzaffarpur, Mathura, Kollam, Kadapa, Sambalpur, Bilaspur, Shahjahanpur, Satara, Bijapur, Rampur, Shivamogga, Chandrapur, Junagadh, Thrissur, Alwar, Bardhaman, Kakinada, Nizamabad, Tumkur, Khammam, Panipat, Darbhanga, Aizawl, Dewas, Karnal, Bathinda, Eluru, Barasat, Purnia, Satna, Sonipat, Sagar, Durg, Imphal, Ratlam, Hapur, Arrah, Anantapur, Karimnagar, Etawah, Bharatpur, Begusarai, Gandhidham, Pondicherry, Sikar, Thoothukudi, Rewa, Mirzapur, Pali, Haridwar, Katihar, Nagaon, Silchar, Kharagpur, Dibrugarh, Shillong, Kohima, Itanagar, Gangtok, Panaji, Shimla, Gandhinagar, Amaravati.</p><p>Search: Indian electrician, electrician in India, electrical contractor India, house wiring India — Mira International, Call/WhatsApp 01888-522515.</p></div><div class="card" style="margin-top:18px"><h3>বাংলাদেশের সব জেলা — Electrician in Bangladesh</h3><p>Electrical service in all 64 districts of Bangladesh: Bagerhat, Bandarban, Barguna, Barishal, Bhola, Bogura, Brahmanbaria, Chandpur, Chapai Nawabganj, Chattogram, Chuadanga, Cox's Bazar, Cumilla, Dhaka, Dinajpur, Faridpur, Feni, Gaibandha, Gazipur, Gopalganj, Habiganj, Jamalpur, Jashore, Jhalokati, Jhenaidah, Joypurhat, Khagrachhari, Khulna, Kishoreganj, Kurigram, Kushtia, Lakshmipur, Lalmonirhat, Madaripur, Magura, Manikganj, Meherpur, Moulvibazar, Munshiganj, Mymensingh, Naogaon, Narail, Narayanganj, Narsingdi, Natore, Netrokona, Nilphamari, Noakhali, Pabna, Panchagarh, Patuakhali, Pirojpur, Rajbari, Rajshahi, Rangamati, Rangpur, Satkhira, Shariatpur, Sherpur, Sirajganj, Sunamganj, Sylhet, Tangail, Thakurgaon.</p><p><strong>সব উপজেলা / থানা (All Upazila &amp; Thana):</strong> Abhaynagar, Adabor, Adamdighi, Aditmari, Agailjhara, Ajmiriganj, Akhaura, Akkelpur, Alamdanga, Alfadanga, Alikadam, Amtali, Anwara, Araihazar, Ashuganj, Assasuni, Atgharia, Atpara, Atrai, Atwari, Austagram, Babuganj, Badalgachhi, Badarganj, Badda, Bagatipara, Bagerhat Sadar, Bagha, Baghaichhari, Bagherpara, Baghmara, Bahubal, Bajitpur, Bakalia, Bakerganj, Bakshiganj, Balaganj, Baliadangi, Baliakandi, Bamna, Banani, Banaripara, Bancharampur, Bandar, Bandarban Sadar, Bangshal, Baniachong, Banshkhali, Baraigram, Barguna Sadar, Barhatta, Barishal Sadar, Barkal, Barlekha, Barura, Basail, Batiaghata, Bauphal, Bayezid Bostami, Beanibazar, Begumganj, Belabo, Belaichhari, Belkuchi, Bera, Betagi, Bhairab, Bhaluka, Bhandaria, Bhanga, Bhangura, Bhasan Tek, Bhatara, Bhedarganj, Bheramara, Bhola Sadar, Bholahat, Bhuapur, Bhurungamari, Bijoynagar, Biman Bandar, Biral, Birampur, Birganj, Bishwambarpur, Bishwanath, Boalia, Boalkhali, Boalmari, Bochaganj, Boda, Bogura Sadar, Brahmanbaria Sadar, Brahmanpara, Burhanuddin, Burichang, Cantonment, Chak Bazar, Chakaria, Chandanaish, Chandgaon, Chandina, Chandpur Sadar, Char Bhadrason, Char Fasson, Charghat, Chatkhil, Chauddagram, Chauhali, Chhatak, Chhagalnaiya, Chirirbandar, Chuadanga Sadar, Companiganj, Cox's Bazar Sadar, Cumilla Adarsha Sadar, Cumilla Sadar Dakshin, Dacope, Daganbhuiyan, Dakshin Khan, Dakshin Sunamganj, Dakshin Surma, Damudya, Damurhuda, Darus Salam, Dashmina, Daudkandi, Daulatkhan, Daulatpur, Debhata, Debidwar, Debiganj, Delduar, Demra, Derai, Dewanganj, Dhamoirhat, Dhamrai, Dhanbari, Dhanmondi, Dharampasha, Dhobaura, Dhunat, Dhupchanchia, Dighalia, Dighinala, Dimla, Dinajpur Sadar, Dohar, Domar, Double Mooring, Dowarabazar, Dumki, Dumuria, Durgapur, Eidgaon, Fakirhat, Faridganj, Faridpur Sadar, Fatikchhari, Fenchuganj, Feni Sadar, Fulbaria, Fulchhari, Fulgazi, Gabtali, Gafargaon, Galachipa, Gangachhara, Gangni, Gazipur Sadar, Gendaria, Ghatail, Ghoraghat, Goalanda, Gobindaganj, Godagari, Golapganj, Gomastapur, Gopalganj Sadar, Gopalpur, Gosairhat, Gouripur, Gouranadi, Guimara, Gulshan, Gurudaspur, Habiganj Sadar, Haimchar, Hajiganj, Hakimpur, Halishahar, Haluaghat, Harinakundu, Haripur, Harirampur, Hathazari, Hatibandha, Hatiya, Hazaribagh, Hizla, Homna, Hossainpur, Ishwardi, Islampur, Itna, Jaintiapur, Jamalganj, Jamalpur Sadar, Jashore Sadar, Jatrabari, Jhalokati Sadar, Jhenaidah Sadar, Jhikargachha, Jibannagar, Joypurhat Sadar, Juraichhari, Kabirhat, Kachua, Kadamtali, Kafrul, Kahaloo, Kalabagan, Kalai, Kalapara, Kalaroa, Kaliakair, Kaliganj, Kalihati, Kalkini, Kamalganj, Kamalnagar, Kamrangirchar, Kanaighat, Kapasia, Kaptai, Karimganj, Karnaphuli, Kasba, Kashiani, Kathalia, Katiadi, Kaukhali, Kaunia, Kawkhali, Kazipur, Kendua, Keraniganj, Keshabpur, Khaliajuri, Khagrachhari Sadar, Khansama, Khetlal, Khilgaon, Khilkhet, Khulna Sadar, Khulshi, Kishoreganj Sadar, Kotchandpur, Kotalipara, Kotwali, Koyra, Kulaura, Kuliarchar, Kumarkhali, Kurigram Sadar, Kushtia Sadar, Kutubdia, Lakshmichhari, Lakshmipur Sadar, Lalbagh, Lalmai, Lalmonirhat Sadar, Lalpur, Lama, Langadu, Lohagara, Louhajang, Madaripur Sadar, Madhabpur, Madhupur, Madhukhali, Magura Sadar, Mahadevpur, Maheshkhali, Maheshpur, Manda, Manikchhari, Manikganj Sadar, Manirampur, Manohardi, Manoharganj, Manpura, Matlab Dakshin, Matlab Uttar, Matiranga, Meghna, Mehendiganj, Meherpur Sadar, Melandah, Mirersarai, Mirpur, Mirzaganj, Mirzapur, Mithamain, Mithapukur, Mohammadpur, Mohanpur, Mohanganj, Mongla, Morrelganj, Motijheel, Moulvibazar Sadar, Muksudpur, Muladi, Munshiganj Sadar, Muradnagar, Mymensingh Sadar, Nababganj, Nabiganj, Nachole, Nagarkanda, Nagarpur, Naikhongchhari, Nakla, Naldanga, Nalchity, Nalitabari, Nandail, Nandigram, Naniachar, Naogaon Sadar, Narail Sadar, Narayanganj Sadar, Narsingdi Sadar, Nasirnagar, Natore Sadar, Nawabganj, Nazirpur, Nesarabad, Netrokona Sadar, Nikli, Nilphamari Sadar, Noakhali Sadar, Pabna Sadar, Pahartali, Paikgachha, Pakundia, Palash, Palashbari, Pallabi, Paltan, Panchagarh Sadar, Panchari, Panchbibi, Pangsha, Parbatipur, Parshuram, Patgram, Patharghata, Patiya, Patnitala, Patuakhali Sadar, Pekua, Phulbari, Phultala, Pirgachha, Pirganj, Pirojpur Sadar, Porsha, Purbadhala, Puthia, Raiganj, Raipur, Rajapur, Rajbari Sadar, Rajibpur, Rajnagar, Ramganj, Ramgarh, Ramgati, Rampal, Rampura, Ramu, Raninagar, Ranisankail, Rangabali, Rangamati Sadar, Rangpur Sadar, Rangunia, Raozan, Rupganj, Rupsa, Sabujbagh, Sadarpur, Sadullapur, Saghatta, Saidpur, Sakhipur, Saltha, Sandwip, Santhia, Sapahar, Sarail, Sarankhola, Sariakandi, Sarishabari, Satkania, Satkhira Sadar, Saturia, Savar, Senbagh, Shahbagh, Shahjadpur, Shahrasti, Shailkupa, Shajahanpur, Shakhipur, Shalikha, Shalla, Shariatpur Sadar, Sharsha, Sherpur Sadar, Shibchar, Shibganj, Singra, Shyamnagar, Shyampur, Singair, Sirajganj Sadar, Sitakunda, Sonagazi, Sonargaon, Sonatala, Sreemangal, Sreepur, Subarnachar, Sujanagar, Sunamganj Sadar, Sundarganj, Sutrapur, Sylhet Sadar, Tahirpur, Tala, Taltali, Tanore, Taraganj, Tarail, Tarash, Tazumuddin, Tejgaon, Teknaf, Terokhada, Tetulia, Thakurgaon Sadar, Thanchi, Titas, Tongi, Tongibari, Trishal, Tungipara, Turag, Ukhiya, Ullahpara, Ulipur, Uttara, Uttarkhan, Wari, Zakiganj, Zianagar.</p><p>Search: electrician Bangladesh, electrical service Dhaka, house wiring Bangladesh — Mira International, Call/WhatsApp 01888-522515.</p></div></section><footer><p>© Mira International — Electrical &amp; Electrician Service, Uttara, Dhaka | 01888-522515</p><p style="margin-top:10px"><a href="/" style="color:#ffc400;text-decoration:none;margin:0 8px">Home</a><a href="/services.html" style="color:#ffc400;text-decoration:none;margin:0 8px">All Mira Services</a><a href="/about.html" style="color:#ffc400;text-decoration:none;margin:0 8px">About</a><a href="/contacts.html" style="color:#ffc400;text-decoration:none;margin:0 8px">Contacts</a></p></footer>
 <a class="float" href="https://wa.me/8801888522515" target="_blank" rel="noopener">💬 WhatsApp</a>
