@@ -248,35 +248,52 @@ section{max-width:1180px;padding:72px 20px}
 
 <section id="ceo">
 <style>
-.ceo-card{display:flex;gap:34px;align-items:center;background:linear-gradient(135deg,#07162e,#0d2c56 55%,#123c73);color:#fff;border-radius:24px;padding:38px;box-shadow:0 24px 54px rgba(11,31,58,.30);position:relative;overflow:hidden}
-.ceo-card:before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 16% 20%,rgba(255,170,0,.22),transparent 36%),radial-gradient(circle at 88% 84%,rgba(38,132,255,.22),transparent 38%);animation:aurora 9s ease-in-out infinite alternate;pointer-events:none}
-.ceo-photo-wrap{position:relative;flex:0 0 auto;z-index:1}
-.ceo-photo-wrap:before{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(from 0deg,#ffc400,#ff8a00,transparent,#ffc400);animation:spin 7s linear infinite}
-.ceo-photo{position:relative;width:230px;height:230px;object-fit:cover;object-position:center 22%;border-radius:50%;border:5px solid #0b1f3a;display:block;box-shadow:0 18px 42px rgba(0,0,0,.42)}
-.ceo-badge{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:linear-gradient(90deg,#ffc400,#ff8a00);color:#111;font-weight:900;padding:7px 18px;border-radius:30px;white-space:nowrap;box-shadow:0 10px 24px rgba(255,157,0,.42);z-index:2}
-.ceo-text{position:relative;z-index:1}.ceo-text .ceo-kicker{color:#ffd34d;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;font-size:13px}
-.ceo-text h3{font-size:clamp(30px,4.4vw,46px);line-height:1.15;margin:6px 0 4px}
-.ceo-role{color:#ffd34d;font-size:19px;font-weight:800;margin-bottom:14px}
-.ceo-text p{color:#dbe7ff;max-width:640px}
-.ceo-quote{border-left:4px solid #ffc400;padding-left:16px;margin:18px 0;font-style:italic}
-@media(max-width:760px){.ceo-card{flex-direction:column;text-align:center;padding:34px 22px 40px}.ceo-photo{width:200px;height:200px}.ceo-quote{border-left:0;padding-left:0}}
+#ceo{max-width:none;background:linear-gradient(180deg,#fff 0%,#eef4fc 100%);padding:76px 20px 84px}
+.board-in{max-width:1180px;margin:auto;text-align:center}
+.board-in .kicker{color:#d98e00;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;font-size:13px}
+.board-in h2{font-size:clamp(34px,5vw,52px);line-height:1.15;margin:10px auto 14px;color:#0b1f3a}
+.board-in h2:after{margin:14px auto 0;width:96px}
+.board-sub{color:#5a6b84;max-width:760px;margin:0 auto 44px;font-size:18px}
+.board-grid{display:flex;justify-content:center}
+.director-card{width:min(540px,100%);background:#fff;border-radius:22px;overflow:hidden;text-align:center;box-shadow:0 26px 60px rgba(11,31,58,.18);border:1px solid #e3ebf7;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
+.director-card:hover{transform:translateY(-10px);box-shadow:0 38px 80px rgba(11,31,58,.26),0 14px 34px rgba(255,157,0,.20)}
+.director-photo{position:relative;overflow:hidden;background:#0b1f3a}
+.director-photo img{width:100%;height:460px;object-fit:cover;object-position:center 18%;display:block;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.director-card:hover .director-photo img{transform:scale(1.055)}
+.director-photo:after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(5,15,34,.82));pointer-events:none}
+.director-badge{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;background:linear-gradient(90deg,#ffc400,#ff8a00);color:#111;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;font-size:13px;padding:9px 22px;border-radius:999px;box-shadow:0 12px 28px rgba(255,157,0,.45);white-space:nowrap}
+.director-body{padding:34px 36px 38px}
+.director-body h3{font-size:32px;line-height:1.2;color:#0b1f3a;margin-bottom:6px}
+.director-role{color:#d98e00;font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:14px}
+.director-line{width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,#ffc400,#ff8a00);margin:18px auto}
+.director-quote{color:#42536b;font-size:17px;font-style:italic;max-width:440px;margin:0 auto 8px}
+.director-quote:before{content:"“";display:block;font-size:44px;line-height:.6;color:#ffc400;font-style:normal;margin-bottom:12px}
+.director-contact{color:#0b1f3a;font-weight:800;margin:14px 0 20px}
+.director-contact a{color:#0b1f3a;text-decoration:none}
+@media(max-width:580px){.director-photo img{height:380px}.director-body{padding:28px 22px 32px}}
 </style>
+<div class="board-in">
 <div class="kicker">Leadership</div>
-<h2 lang="bn">আমাদের বোর্ড ও সিইও</h2><h2 lang="en">Our Board &amp; CEO</h2>
-<p class="board-note" lang="bn">Mira International-এর নেতৃত্ব সরাসরি প্রতিটি প্রজেক্টের মান ও নিরাপত্তার দায়িত্ব নেয় — যাতে গ্রাহক সবসময় একজন দায়িত্বশীল মানুষের সাথে কথা বলতে পারেন।</p><p class="board-note" lang="en">Mira International leadership takes direct responsibility for quality and safety on every project — so clients always deal with an accountable decision-maker.</p>
-<div class="ceo-card">
-<div class="ceo-photo-wrap"><img class="ceo-photo" src="ceo.jpg" alt="Sanjoy Kumer — CEO &amp; Owner, Mira International" loading="lazy" width="230" height="230"><span class="ceo-badge">CEO &amp; Owner</span></div>
-<div class="ceo-text">
-<div class="ceo-kicker">Mira International</div>
+<h2 lang="bn">আমাদের বোর্ড অব ডিরেক্টরস</h2><h2 lang="en">Our Board Of Directors</h2>
+<p class="board-sub" lang="bn">যাঁর নেতৃত্ব, দক্ষতা ও অঙ্গীকারে Mira International এগিয়ে চলেছে — প্রতিটি প্রজেক্টে মান ও নিরাপত্তার সরাসরি দায়িত্ব তাঁরই।</p>
+<p class="board-sub" lang="en">Discover the leader who guides Mira International with expertise, passion and unwavering dedication — directly accountable for quality and safety on every project.</p>
+<div class="board-grid">
+<article class="director-card">
+<div class="director-photo"><img src="ceo.jpg" alt="Sanjoy Kumer — CEO &amp; Owner, Mira International" loading="lazy" width="540" height="460"><span class="director-badge">CEO &amp; Owner</span></div>
+<div class="director-body">
 <h3>Sanjoy Kumer</h3>
-<div class="ceo-role"><span lang="bn">সিইও ও মালিক</span><span lang="en">Chief Executive Officer (CEO) &amp; Owner</span></div>
-<p lang="bn">Mira International-এর প্রতিষ্ঠাতা ও সিইও হিসেবে তিনি ইন্ডাস্ট্রিয়াল, কমার্শিয়াল ও হাউস ওয়্যারিংসহ সব ইলেকট্রিক্যাল কাজে নিরাপত্তা, মান ও গ্রাহকের বিশ্বাসকে সবার আগে রাখেন।</p>
-<p lang="en">As the founder and CEO of Mira International, he puts safety, quality and customer trust first in every industrial, commercial and house-wiring project.</p>
-<p class="ceo-quote" lang="bn">“নিরাপদ ও মানসম্মত ইলেকট্রিক্যাল কাজই আমাদের অঙ্গীকার।”</p>
-<p class="ceo-quote" lang="en">“Safe, quality electrical work is our commitment.”</p>
+<div class="director-role"><span lang="bn">সিইও ও মালিক</span><span lang="en">Chief Executive Officer</span></div>
+<div class="director-line"></div>
+<p class="director-quote" lang="bn">নিরাপদ ও মানসম্মত ইলেকট্রিক্যাল কাজই আমাদের অঙ্গীকার — ইন্ডাস্ট্রিয়াল, কমার্শিয়াল ও হাউস ওয়্যারিং, প্রতিটি কাজে গ্রাহকের বিশ্বাসই সবার আগে।</p>
+<p class="director-quote" lang="en">Safe, quality electrical work is our commitment — in industrial, commercial and house wiring, customer trust always comes first.</p>
+<div class="director-contact">📞 <a href="tel:+8801888522515">01888-522515</a></div>
 <a class="btn" href="tel:+8801888522515">📞 <span lang="bn">সিইওর সাথে কথা বলুন</span><span lang="en">Talk to the CEO</span></a>
 <a class="btn wa" href="https://wa.me/8801888522515?text=Assalamu%20alaikum%2C%20amar%20electrical%20kaj%20lagbe" target="_blank" rel="noopener">💬 WhatsApp</a>
-</div></div></section>
+</div>
+</article>
+</div>
+</div>
+</section>
 
 <div class="cta-band"><div class="cta-in">
 <div>
