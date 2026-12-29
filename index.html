@@ -71,12 +71,7 @@ section h2{position:relative;display:inline-block}section h2:after{content:"";di
 /* Professional motion-graphics layer */
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#ffc400,#ff8a00,#25d366);z-index:100;box-shadow:0 0 12px rgba(255,157,0,.7)}
 header{transition:padding .35s,box-shadow .35s}header.scrolled{padding-top:8px;padding-bottom:8px}
-.hero-visual{max-width:920px;margin:38px auto 4px;filter:drop-shadow(0 24px 44px rgba(0,0,0,.35));animation:rise 1s .25s cubic-bezier(.22,1,.36,1) both}
-.hero-visual svg{width:100%;height:auto;display:block}
-.wire{stroke-dasharray:7 9;animation:flow 1.15s linear infinite}@keyframes flow{to{stroke-dashoffset:-32}}
 .pulse-ring{transform-origin:center;animation:ring 2.6s ease-out infinite}@keyframes ring{0%{opacity:.75}100%{opacity:0}}
-.bolt{transform-origin:460px 118px;animation:boltPulse 2.2s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(255,196,0,.85))}
-@keyframes boltPulse{0%,100%{transform:scale(1)}45%{transform:scale(1.07)}55%{transform:scale(.98)}}
 .spin-slow{transform-origin:center;transform-box:fill-box;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .blink{animation:blink 1.8s ease-in-out infinite}@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
 .marquee{overflow:hidden;background:#ffc400;color:#0b1f3a;font-weight:800;white-space:nowrap;padding:11px 0}
@@ -97,131 +92,158 @@ section{position:relative}
 footer a{transition:color .25s}footer a:hover{color:#ffd34d!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
+<style>
+/* ===== Corporate redesign (JIST-style structure, Mira identity) ===== */
+:root{--navy:#081c38;--navy2:#0d2c56;--gold:#ffc400;--ink:#12233d;--mut:#5b6b82;--line:#e3e9f2}
+body{background:#fff}
+.topbar{background:#050f22;color:#cfe0ff;font-size:13.5px;padding:8px 20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.topbar a{color:#ffd34d;text-decoration:none;font-weight:700}
+header{padding:16px max(20px,calc((100vw - 1180px)/2))}
+section{max-width:1180px;padding:72px 20px}
+.kicker{color:#d98e00;font-weight:900;letter-spacing:2.2px;text-transform:uppercase;font-size:13px;margin-bottom:12px}
+.sec-intro{color:var(--mut);max-width:760px;font-size:17px;margin:-6px 0 34px}
+.corp-hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(105deg,rgba(5,15,34,.97) 0%,rgba(8,28,56,.94) 52%,rgba(13,60,115,.88) 100%),radial-gradient(circle at 85% 20%,rgba(255,196,0,.5),transparent 34%)}
+.corp-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 62%,rgba(255,196,0,.10) 62% 62.4%,transparent 62.4%),repeating-linear-gradient(115deg,transparent 0 90px,rgba(255,255,255,.035) 90px 91px);pointer-events:none}
+.hero-wrap{position:relative;max-width:1180px;margin:auto;padding:84px 20px 96px;display:grid;grid-template-columns:1.25fr .75fr;gap:54px;align-items:center}
+.corp-hero h1{font-size:clamp(34px,5.2vw,62px);line-height:1.14;letter-spacing:-.5px;max-width:720px}
+.corp-hero h1 .gold{color:var(--gold)}
+.corp-hero .lead{color:#dbe7ff;font-size:19px;max-width:680px;margin:22px 0 28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{border-radius:6px;padding:14px 26px;margin:0}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
+.hero-trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:#cfe0ff;font-weight:700;font-size:14.5px}
+.hero-trust span:before{content:"✓ ";color:var(--gold);font-weight:900}
+.quote-card{background:#fff;color:var(--ink);border-radius:14px;padding:30px;box-shadow:0 34px 80px rgba(0,0,0,.42);border-top:6px solid var(--gold)}
+.quote-card h2{font-size:25px;margin-bottom:6px}.quote-card h2:after{display:none}
+.quote-card p{color:var(--mut);margin-bottom:18px}
+.quote-row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:15px}
+.quote-row b{color:var(--navy);white-space:nowrap}.quote-row span{color:var(--mut);text-align:right}
+.quote-card .btn{display:block;text-align:center;margin-top:18px}
+.quote-card .btn.wa{margin-top:10px}
+.stats{max-width:1180px;margin:-52px auto 0;padding:0 20px;position:relative;z-index:3}
+.stats-in{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(8,28,56,.16);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.stat{padding:30px 22px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:42px;line-height:1;color:var(--navy)}
+.stat b i{font-style:normal;color:#f59e0b}
+.stat span{display:block;margin-top:9px;color:var(--mut);font-weight:700;font-size:14.5px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start}
+.about-grid p{color:var(--mut);font-size:17px;margin-bottom:16px}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pillar{border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:22px;background:#fbfcfe}
+.pillar h3{color:var(--navy);margin-bottom:6px}.pillar p{font-size:15px;margin:0}
+.services-band{background:#f3f6fb}
+.services-band .inner{max-width:1180px;margin:auto}
+.grid{grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:svc}
+.card{border:1px solid var(--line);border-radius:12px;padding:30px 26px;box-shadow:0 10px 30px rgba(8,28,56,.06)}
+.card .num{font-size:14px;font-weight:900;letter-spacing:2px;color:#d98e00;margin-bottom:14px}
+.card .icon{font-size:40px;margin-bottom:12px;animation:none}
+.card h3{color:var(--navy);font-size:21px}
+.card p{color:var(--mut)}
+.card a.more{display:inline-block;margin-top:16px;color:var(--navy);font-weight:900;text-decoration:none}
+.card a.more:after{content:" →";color:#d98e00}
+.why-grid{grid-template-columns:repeat(3,1fr)}
+#ceo{background:#fff}
+.board-note{color:var(--mut);max-width:780px;margin:-6px 0 32px;font-size:17px}
+.ceo-card{border-radius:16px}
+.ceo-photo{border-radius:16px;width:250px;height:310px}
+.ceo-photo-wrap:before{border-radius:18px;animation:none;background:linear-gradient(160deg,#ffc400,#ff8a00)}
+.ceo-badge{bottom:16px}
+.cta-band{background:linear-gradient(100deg,#050f22,#0d2c56 60%,#123c73);color:#fff}
+.cta-in{max-width:1180px;margin:auto;padding:64px 20px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta-in h2{color:#fff;font-size:clamp(28px,4vw,42px);max-width:680px;line-height:1.25;margin:0}
+.cta-in h2:after{display:none}
+.cta-in p{color:#cfe0ff;margin-top:10px;font-size:17px}
+@media(max-width:900px){.hero-wrap{grid-template-columns:1fr;padding-top:58px}.about-grid{grid-template-columns:1fr}.grid,.why-grid{grid-template-columns:1fr 1fr}.stats-in{grid-template-columns:1fr 1fr}.stat{border-top:1px solid var(--line)}}
+@media(max-width:580px){.grid,.why-grid,.pillars{grid-template-columns:1fr}section{padding:52px 18px}.topbar{justify-content:center;text-align:center}.ceo-photo{width:220px;height:280px}}
+</style>
 </head>
 <body><div id="progress"></div>
+<div class="topbar"><span>📍 Road 17/A, Sector-12, Uttara, Dhaka</span><span><span lang="bn">সপ্তাহে ৭ দিন সার্ভিস</span><span lang="en">Service 7 days a week</span> &nbsp;•&nbsp; <a href="tel:+8801888522515">📞 01888-522515</a></span></div>
 <header><a class="logo" href="/" style="color:#fff;text-decoration:none">⚡ Mira <span>International</span></a>
 <nav><a href="/" style="color:#dbe7ff;text-decoration:none;margin:0 10px;font-weight:600">Home</a><a href="/services.html" style="color:#dbe7ff;text-decoration:none;margin:0 10px;font-weight:600">All Mira Services</a><a href="/about.html" style="color:#dbe7ff;text-decoration:none;margin:0 10px;font-weight:600">About Mira International</a><a href="/contacts.html" style="color:#dbe7ff;text-decoration:none;margin:0 10px;font-weight:600">Contacts</a></nav>
 <div><button class="lang" onclick="document.body.classList.toggle('en')">বাংলা / English</button>
 <a class="btn call" href="tel:+8801888522515">📞 01888-522515</a></div></header>
 
-<div class="hero">
-<h1 lang="bn">ইলেকট্রিক্যালের সব কাজ — এক জায়গায়, বিশ্বাসের সাথে</h1>
-<h1 lang="en">All Electrical Work — One Trusted Team</h1>
-<p lang="bn">ইন্ডাস্ট্রিয়াল থেকে কমার্শিয়াল, হাউস ওয়্যারিং থেকে জরুরি মেরামত — Mira International-এর অভিজ্ঞ ইলেকট্রিশিয়ান টিম উত্তরা, ঢাকায় আপনার পাশে।</p>
-<p lang="en">From industrial and commercial projects to house wiring and urgent electrical repair — Mira International's experienced electrician team in Uttara, Dhaka is ready to serve you.</p>
+<div class="corp-hero">
+<div class="hero-wrap">
+<div>
+<div class="kicker">Mira International — Electrical &amp; Electrician Service</div>
+<h1 lang="bn">ইলেকট্রিক্যালের সব কাজ — <span class="gold">এক জায়গায়,</span> বিশ্বাসের সাথে</h1>
+<h1 lang="en">Complete Electrical Solutions — <span class="gold">One Trusted</span> Corporate Team</h1>
+<p class="lead" lang="bn">ইন্ডাস্ট্রিয়াল ও কমার্শিয়াল প্রজেক্ট থেকে হাউস ওয়্যারিং ও জরুরি মেরামত — Mira International উত্তরা, ঢাকা থেকে সারা বাংলাদেশে নিরাপদ ও মানসম্মত ইলেকট্রিক্যাল সার্ভিস দেয়।</p>
+<p class="lead" lang="en">From industrial and commercial projects to house wiring and urgent repair — Mira International delivers safe, quality electrical service from Uttara, Dhaka across Bangladesh, expanding to India.</p>
+<div class="hero-actions">
 <a class="btn" href="tel:+8801888522515">📞 <span lang="bn">এখনই কল করুন</span><span lang="en">Call Now</span></a>
-<a class="btn wa" href="https://wa.me/8801888522515?text=Assalamu%20alaikum%2C%20amar%20electrical%20kaj%20lagbe" target="_blank" rel="noopener">💬 WhatsApp</a><div class="hero-visual" aria-hidden="true"><style>
-.hero-visual .wire{stroke-dasharray:2 10;stroke-linecap:round;animation:flow .7s linear infinite}
-.hero-visual .wire2{stroke-dasharray:26 14;animation:flow 1.6s linear infinite reverse;opacity:.35}
-@keyframes flow{to{stroke-dashoffset:-48}}
-.hero-visual .wave{stroke-dasharray:340;stroke-dashoffset:340;animation:waveDraw 3.2s ease-in-out infinite}
-@keyframes waveDraw{0%{stroke-dashoffset:340}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-340}}
-.hero-visual .led{animation:ledSeq 1.8s ease-in-out infinite}
-@keyframes ledSeq{0%,100%{opacity:.25}50%{opacity:1}}
-.hero-visual .switch{transform-box:fill-box;transform-origin:center;animation:switchFlip 3.6s ease-in-out infinite}
-@keyframes switchFlip{0%,42%,100%{transform:translateY(0)}55%,88%{transform:translateY(9px)}}
-.hero-visual .node-ring{transform-box:fill-box;transform-origin:center;animation:nodeRing 2.8s ease-out infinite}
-@keyframes nodeRing{0%{transform:scale(.82);opacity:.85}100%{transform:scale(1.35);opacity:0}}
-.hero-visual .gauge-needle{transform-box:fill-box;transform-origin:88% 92%;animation:needle 3.4s ease-in-out infinite}
-@keyframes needle{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(34deg)}}
-.hero-visual .flow-dot{filter:drop-shadow(0 0 7px currentColor)}
-.hero-visual .panel-glow{animation:panelGlow 3s ease-in-out infinite}
-@keyframes panelGlow{0%,100%{opacity:.55}50%{opacity:1}}
-</style><svg viewBox="0 0 920 300" role="img">
-<defs>
-<linearGradient id="gld" x1="0" x2="1"><stop offset="0" stop-color="#ffd34d"/><stop offset=".55" stop-color="#ffc400"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
-<linearGradient id="pnl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4272"/><stop offset=".5" stop-color="#102e56"/><stop offset="1" stop-color="#081c38"/></linearGradient>
-<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a2e22"/><stop offset="1" stop-color="#04140f"/></linearGradient>
-<linearGradient id="wireG" x1="0" x2="1"><stop offset="0" stop-color="#ff8a00"/><stop offset=".5" stop-color="#ffd34d"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
-<radialGradient id="nodeG" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#24568f"/><stop offset="1" stop-color="#0a2244"/></radialGradient>
-<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="rgba(140,190,255,.20)"/></pattern>
-<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
-</defs>
-<rect x="20" y="8" width="880" height="284" rx="28" fill="url(#dots)"/>
-<ellipse cx="460" cy="150" rx="398" ry="126" fill="none" stroke="rgba(255,196,0,.16)" stroke-width="1.6" stroke-dasharray="3 12" class="spin-slow"/>
-<!-- energy conduits -->
-<g fill="none" stroke-linecap="round">
-<path d="M128 150 C205 150 248 150 330 150" stroke="rgba(255,196,0,.22)" stroke-width="9"/>
-<path d="M590 150 C672 150 715 150 792 150" stroke="rgba(37,211,102,.20)" stroke-width="9"/>
-<path d="M460 66 C460 82 460 84 460 96" stroke="rgba(56,182,255,.22)" stroke-width="9"/>
-<path d="M460 204 C460 218 460 220 460 234" stroke="rgba(255,138,0,.22)" stroke-width="9"/>
-<path class="wire" d="M128 150 C205 150 248 150 330 150" stroke="url(#wireG)" stroke-width="3.4"/>
-<path class="wire" d="M590 150 C672 150 715 150 792 150" stroke="#25d366" stroke-width="3.4"/>
-<path class="wire" d="M460 66 V96" stroke="#38b6ff" stroke-width="3.4"/>
-<path class="wire" d="M460 204 V234" stroke="#ff9d00" stroke-width="3.4"/>
-<path class="wire2" d="M128 162 C210 176 255 168 330 164" stroke="#ffd34d" stroke-width="1.8"/>
-<path class="wire2" d="M590 164 C665 168 710 176 792 162" stroke="#25d366" stroke-width="1.8"/>
-</g>
-<!-- source / load nodes -->
-<g text-anchor="middle" font-family="system-ui,sans-serif">
-<circle class="node-ring" cx="92" cy="150" r="40" fill="none" stroke="#ffc400" stroke-width="2"/>
-<circle cx="92" cy="150" r="37" fill="url(#nodeG)" stroke="#ffc400" stroke-width="2"/><text x="92" y="163" font-size="33">🏭</text>
-<text x="92" y="212" font-size="12" font-weight="800" letter-spacing="1.6" fill="#ffd34d">INDUSTRIAL</text>
-<circle class="node-ring" cx="828" cy="150" r="40" fill="none" stroke="#25d366" stroke-width="2" style="animation-delay:1.4s"/>
-<circle cx="828" cy="150" r="37" fill="url(#nodeG)" stroke="#25d366" stroke-width="2"/><text x="828" y="163" font-size="33">🏠</text>
-<text x="828" y="212" font-size="12" font-weight="800" letter-spacing="1.6" fill="#7bf0a8">HOUSE WIRING</text>
-<circle cx="460" cy="38" r="28" fill="url(#nodeG)" stroke="#38b6ff" stroke-width="2"/><text x="460" y="48" font-size="25">🏢</text>
-<text x="548" y="43" font-size="12" font-weight="800" letter-spacing="1.6" fill="#8fd8ff">COMMERCIAL</text>
-<circle cx="460" cy="262" r="28" fill="url(#nodeG)" stroke="#ff9d00" stroke-width="2"/><text x="460" y="272" font-size="25">🔋</text>
-<text x="540" y="267" font-size="12" font-weight="800" letter-spacing="1.6" fill="#ffc27a">IPS / BATTERY</text>
-</g>
-<!-- panel board -->
-<rect class="panel-glow" x="322" y="88" width="276" height="146" rx="26" fill="rgba(255,157,0,.35)" filter="url(#soft)"/>
-<rect x="330" y="80" width="260" height="150" rx="22" fill="url(#pnl)" stroke="url(#gld)" stroke-width="2.4"/>
-<rect x="341" y="91" width="238" height="128" rx="16" fill="none" stroke="rgba(160,205,255,.28)"/>
-<g fill="#8fb6dd"><circle cx="350" cy="100" r="3.4"/><circle cx="570" cy="100" r="3.4"/><circle cx="350" cy="210" r="3.4"/><circle cx="570" cy="210" r="3.4"/></g>
-<!-- digital meter -->
-<rect x="354" y="100" width="150" height="46" rx="10" fill="url(#glass)" stroke="rgba(37,211,102,.55)"/>
-<path class="wave" d="M362 128 l13-11 10 20 12-27 11 23 13-16 10 9 14-14 12 12 12-8 13 8 14-6" stroke="#25d366" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="364" y="115" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700" fill="#7bf0a8">415V · 50Hz</text>
-<circle class="blink" cx="492" cy="110" r="4" fill="#25d366"/>
-<!-- gauge -->
-<circle cx="544" cy="123" r="24" fill="#06152b" stroke="rgba(255,196,0,.65)"/>
-<path d="M527 134 A20 20 0 0 1 561 134" fill="none" stroke="#ffc400" stroke-width="3" stroke-linecap="round"/>
-<line class="gauge-needle" x1="544" y1="134" x2="531" y2="116" stroke="#ff8a00" stroke-width="3" stroke-linecap="round"/>
-<circle cx="544" cy="134" r="3.6" fill="#ffd34d"/>
-<!-- MCB breakers -->
-<g>
-<rect x="354" y="158" width="30" height="44" rx="6" fill="#0a2244" stroke="rgba(160,205,255,.45)"/><rect class="switch" x="363" y="165" width="12" height="16" rx="3" fill="url(#gld)"/>
-<rect x="392" y="158" width="30" height="44" rx="6" fill="#0a2244" stroke="rgba(160,205,255,.45)"/><rect class="switch" x="401" y="165" width="12" height="16" rx="3" fill="#25d366" style="animation-delay:.6s"/>
-<rect x="430" y="158" width="30" height="44" rx="6" fill="#0a2244" stroke="rgba(160,205,255,.45)"/><rect class="switch" x="439" y="165" width="12" height="16" rx="3" fill="url(#gld)" style="animation-delay:1.2s"/>
-<rect x="468" y="158" width="30" height="44" rx="6" fill="#0a2244" stroke="rgba(160,205,255,.45)"/><rect class="switch" x="477" y="165" width="12" height="16" rx="3" fill="#38b6ff" style="animation-delay:1.8s"/>
-<rect x="506" y="158" width="30" height="44" rx="6" fill="#0a2244" stroke="rgba(160,205,255,.45)"/><rect class="switch" x="515" y="165" width="12" height="16" rx="3" fill="url(#gld)" style="animation-delay:2.4s"/>
-</g>
-<rect x="544" y="164" width="30" height="32" rx="8" fill="url(#gld)"/>
-<path d="M563 168 L552 184 h7 L555 194 L570 178 h-7 L567 168z" fill="#111"/>
-<!-- status LEDs -->
-<circle class="led" cx="366" cy="214" r="4.6" fill="#25d366"/>
-<circle class="led" cx="388" cy="214" r="4.6" fill="#ffc400" style="animation-delay:.45s"/>
-<circle class="led" cx="410" cy="214" r="4.6" fill="#38b6ff" style="animation-delay:.9s"/>
-<text x="558" y="219" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="900" letter-spacing="2.4" fill="#ffd34d">MIRA</text>
-<!-- travelling energy -->
-<circle class="flow-dot" r="6" fill="#ffd34d" color="#ffb300"><animateMotion dur="2.2s" repeatCount="indefinite" path="M128 150 C205 150 248 150 330 150"/></circle>
-<circle class="flow-dot" r="4.4" fill="#fff3c4" color="#ffc400"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M128 150 C205 150 248 150 330 150"/></circle>
-<circle class="flow-dot" r="6" fill="#25d366" color="#25d366"><animateMotion dur="2.2s" begin=".55s" repeatCount="indefinite" path="M590 150 C672 150 715 150 792 150"/></circle>
-<circle class="flow-dot" r="4.4" fill="#d8ffe6" color="#25d366"><animateMotion dur="2.2s" begin="1.65s" repeatCount="indefinite" path="M590 150 C672 150 715 150 792 150"/></circle>
-<circle class="flow-dot" r="5" fill="#38b6ff" color="#38b6ff"><animateMotion dur="1.5s" repeatCount="indefinite" path="M460 66 V96"/></circle>
-<circle class="flow-dot" r="5" fill="#ffb300" color="#ff9d00"><animateMotion dur="1.5s" begin=".75s" repeatCount="indefinite" path="M460 234 V204"/></circle>
-</svg></div></div></div>
+<a class="btn wa" href="https://wa.me/8801888522515?text=Assalamu%20alaikum%2C%20amar%20electrical%20kaj%20lagbe" target="_blank" rel="noopener">💬 WhatsApp</a>
+<a class="btn ghost" href="/services.html"><span lang="bn">সার্ভিস দেখুন</span><span lang="en">Explore Services</span></a>
+</div>
+<div class="hero-trust"><span lang="bn">নিরাপত্তা সবার আগে</span><span lang="en">Safety First</span><span lang="bn">পরিষ্কার হিসাব</span><span lang="en">Clear Estimate</span><span lang="bn">দ্রুত রেসপন্স</span><span lang="en">Fast Response</span></div>
+</div>
+<aside class="quote-card">
+<h2 lang="bn">সার্ভিসের জন্য যোগাযোগ</h2><h2 lang="en">Request a Service</h2>
+<p lang="bn">কাজের বিবরণ জানান, আমরা দ্রুত যোগাযোগ করে হিসাব দেব।</p>
+<p lang="en">Tell us about your work — we will respond quickly with a clear estimate.</p>
+<div class="quote-row"><b lang="bn">ঠিকানা</b><b lang="en">Office</b><span>Road 17/A, Sector-12, Uttara, Dhaka</span></div>
+<div class="quote-row"><b lang="bn">ফোন / WhatsApp</b><b lang="en">Phone / WhatsApp</b><span>01888-522515</span></div>
+<div class="quote-row"><b lang="bn">সার্ভিস সময়</b><b lang="en">Service Hours</b><span lang="bn">প্রতিদিন সকাল ৮টা – রাত ১০টা</span><span lang="en">Daily 8 AM – 10 PM</span></div>
+<div class="quote-row"><b lang="bn">সার্ভিস এলাকা</b><b lang="en">Coverage</b><span lang="bn">ঢাকা ও সারা বাংলাদেশ</span><span lang="en">Dhaka &amp; all Bangladesh</span></div>
+<a class="btn" href="tel:+8801888522515">📞 01888-522515</a>
+<a class="btn wa" href="https://wa.me/8801888522515?text=Assalamu%20alaikum%2C%20amar%20electrical%20kaj%20lagbe" target="_blank" rel="noopener">💬 WhatsApp</a>
+</aside>
+</div>
+</div>
+
+<div class="stats"><div class="stats-in">
+<div class="stat"><b>06</b><span lang="bn">কোর সার্ভিস লাইন</span><span lang="en">Core Service Lines</span></div>
+<div class="stat"><b>64</b><span lang="bn">জেলায় সার্ভিস কভারেজ</span><span lang="en">Districts Covered in BD</span></div>
+<div class="stat"><b>36</b><span lang="bn">ভারতের রাজ্য ও কেন্দ্রশাসিত অঞ্চল</span><span lang="en">Indian States &amp; UTs</span></div>
+<div class="stat"><b>7<i>/7</i></b><span lang="bn">দিন সার্ভিস সাপোর্ট</span><span lang="en">Days Service Support</span></div>
+</div></div>
+
+<section>
+<div class="about-grid">
+<div>
+<div class="kicker">Explore Mira International</div>
+<h2 lang="bn">নিরাপদ বিদ্যুৎ, নির্ভরযোগ্য সার্ভিস</h2><h2 lang="en">Safe Power. Reliable Service.</h2>
+<p lang="bn">Mira International ফ্যাক্টরি, অফিস, দোকান ও বাসাবাড়ির জন্য পরিকল্পনা থেকে ইনস্টলেশন, মেরামত ও মেইনটেন্যান্স পর্যন্ত সম্পূর্ণ ইলেকট্রিক্যাল সমাধান দেয়। প্রতিটি কাজে নিরাপত্তা, সঠিক লোড হিসাব ও পরিষ্কার ওয়্যারিং আমাদের অঙ্গীকার।</p>
+<p lang="en">Mira International provides complete electrical solutions for factories, offices, shops and homes — from planning and installation to repair and maintenance, with safety, correct load calculation and clean wiring on every job.</p>
+<a class="btn" href="/about.html"><span lang="bn">আমাদের সম্পর্কে</span><span lang="en">About Mira International</span></a>
+</div>
+<div class="pillars">
+<div class="pillar"><h3 lang="bn">ইন্ডাস্ট্রিয়াল</h3><h3 lang="en">Industrial</h3><p lang="bn">ফ্যাক্টরি ও মেশিন লাইনের নির্ভরযোগ্য পাওয়ার সেটআপ।</p><p lang="en">Reliable power setup for factories and machine lines.</p></div>
+<div class="pillar"><h3 lang="bn">কমার্শিয়াল</h3><h3 lang="en">Commercial</h3><p lang="bn">অফিস, শোরুম ও বিল্ডিংয়ের সম্পূর্ণ ওয়্যারিং।</p><p lang="en">Complete wiring for offices, showrooms and buildings.</p></div>
+<div class="pillar"><h3 lang="bn">রেসিডেনশিয়াল</h3><h3 lang="en">Residential</h3><p lang="bn">বাসার নিরাপদ ওয়্যারিং, লাইটিং ও মেরামত।</p><p lang="en">Safe home wiring, lighting and repair.</p></div>
+<div class="pillar"><h3 lang="bn">মেইনটেন্যান্স</h3><h3 lang="en">Maintenance</h3><p lang="bn">নিয়মিত চেকআপ ও জরুরি ফল্ট সমাধান।</p><p lang="en">Regular checkups and urgent fault solutions.</p></div>
+</div>
+</div>
+</section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track">⚡ Industrial Electrical &nbsp;•&nbsp; Commercial Wiring &nbsp;•&nbsp; House Wiring &nbsp;•&nbsp; Panel Board &nbsp;•&nbsp; IPS / Generator / Solar &nbsp;•&nbsp; Emergency Repair &nbsp;•&nbsp; Call 01888-522515 &nbsp;•&nbsp; ⚡ Industrial Electrical &nbsp;•&nbsp; Commercial Wiring &nbsp;•&nbsp; House Wiring &nbsp;•&nbsp; Panel Board &nbsp;•&nbsp; IPS / Generator / Solar &nbsp;•&nbsp; Emergency Repair &nbsp;•&nbsp; Call 01888-522515 &nbsp;•&nbsp; </div></div>
-<section>
-<h2 lang="bn">আমাদের সার্ভিস</h2><h2 lang="en">Our Services</h2>
+<section class="services-band" style="max-width:none"><div class="inner">
+<div class="kicker">Our Range</div>
+<h2 lang="bn">আমাদের সার্ভিসসমূহ</h2><h2 lang="en">Explore Our Services</h2>
+<p class="sec-intro" lang="bn">ইন্ডাস্ট্রিয়াল, কমার্শিয়াল ও বাসাবাড়ির জন্য ছয়টি কোর ইলেকট্রিক্যাল সার্ভিস — এক টিম, এক দায়িত্ব।</p><p class="sec-intro" lang="en">Six core electrical services for industrial, commercial and residential clients — one team, full accountability.</p>
 <div class="grid">
-<div class="card"><div class="icon">🏭</div><h3 lang="bn">ইন্ডাস্ট্রিয়াল ইলেকট্রিক্যাল</h3><h3 lang="en">Industrial Electrical</h3><p lang="bn">ফ্যাক্টরি ওয়ারিং, প্যানেল বোর্ড, মোটর কন্ট্রোল, মেশিন লাইন, লোড ক্যালকুলেশন ও মেইনটেন্যান্স।</p><p lang="en">Factory wiring, panel boards, motor control, machine lines, load calculation and maintenance.</p></div>
-<div class="card"><div class="icon">🏢</div><h3 lang="bn">কমার্শিয়াল ওয়্যারিং</h3><h3 lang="en">Commercial Wiring</h3><p lang="bn">অফিস, দোকান, শোরুম, রেস্টুরেন্ট ও বিল্ডিংয়ের সম্পূর্ণ ইলেকট্রিক্যাল সেটআপ।</p><p lang="en">Complete electrical setup for offices, shops, showrooms, restaurants and buildings.</p></div>
-<div class="card"><div class="icon">🏠</div><h3 lang="bn">হাউস ওয়্যারিং</h3><h3 lang="en">House Wiring</h3><p lang="bn">নতুন বাসার ওয়্যারিং, রি-ওয়্যারিং, সুইচ-সকেট, লাইটিং ও ফ্যান পয়েন্ট।</p><p lang="en">New home wiring, re-wiring, switches, sockets, lighting and fan points.</p></div>
-<div class="card"><div class="icon">🔧</div><h3 lang="bn">মেরামত ও জরুরি সার্ভিস</h3><h3 lang="en">Repair & Emergency</h3><p lang="bn">শর্ট সার্কিট, ব্রেকার ট্রিপ, লাইন ফল্ট — দ্রুত খুঁজে নিরাপদ সমাধান।</p><p lang="en">Short circuits, breaker trips and line faults — found fast, fixed safely.</p></div>
-<div class="card"><div class="icon">🔋</div><h3 lang="bn">IPS, জেনারেটর ও সোলার</h3><h3 lang="en">IPS, Generator & Solar</h3><p lang="bn">IPS/ইনভার্টার, জেনারেটর লাইন, সোলার প্যানেল ও ব্যাটারি সেটআপ।</p><p lang="en">IPS/inverter, generator lines, solar panels and battery setup.</p></div>
-<div class="card"><div class="icon">🛡️</div><h3 lang="bn">সেফটি ও আর্থিং</h3><h3 lang="en">Safety & Earthing</h3><p lang="bn">আর্থিং, লাইটনিং প্রোটেকশন, RCCB/MCB সুরক্ষা ও সেফটি অডিট।</p><p lang="en">Earthing, lightning protection, RCCB/MCB safety and safety audits.</p></div>
-</div></section>
+<div class="card"><div class="num">01 / SERVICE</div><div class="icon">🏭</div><h3 lang="bn">ইন্ডাস্ট্রিয়াল ইলেকট্রিক্যাল</h3><h3 lang="en">Industrial Electrical</h3><p lang="bn">ফ্যাক্টরি ওয়ারিং, প্যানেল বোর্ড, মোটর কন্ট্রোল, মেশিন লাইন, লোড ক্যালকুলেশন ও মেইনটেন্যান্স।</p><p lang="en">Factory wiring, panel boards, motor control, machine lines, load calculation and maintenance.</p></div>
+<div class="card"><div class="num">02 / SERVICE</div><div class="icon">🏢</div><h3 lang="bn">কমার্শিয়াল ওয়্যারিং</h3><h3 lang="en">Commercial Wiring</h3><p lang="bn">অফিস, দোকান, শোরুম, রেস্টুরেন্ট ও বিল্ডিংয়ের সম্পূর্ণ ইলেকট্রিক্যাল সেটআপ।</p><p lang="en">Complete electrical setup for offices, shops, showrooms, restaurants and buildings.</p></div>
+<div class="card"><div class="num">03 / SERVICE</div><div class="icon">🏠</div><h3 lang="bn">হাউস ওয়্যারিং</h3><h3 lang="en">House Wiring</h3><p lang="bn">নতুন বাসার ওয়্যারিং, রি-ওয়্যারিং, সুইচ-সকেট, লাইটিং ও ফ্যান পয়েন্ট।</p><p lang="en">New home wiring, re-wiring, switches, sockets, lighting and fan points.</p></div>
+<div class="card"><div class="num">04 / SERVICE</div><div class="icon">🔧</div><h3 lang="bn">মেরামত ও জরুরি সার্ভিস</h3><h3 lang="en">Repair & Emergency</h3><p lang="bn">শর্ট সার্কিট, ব্রেকার ট্রিপ, লাইন ফল্ট — দ্রুত খুঁজে নিরাপদ সমাধান।</p><p lang="en">Short circuits, breaker trips and line faults — found fast, fixed safely.</p></div>
+<div class="card"><div class="num">05 / SERVICE</div><div class="icon">🔋</div><h3 lang="bn">IPS, জেনারেটর ও সোলার</h3><h3 lang="en">IPS, Generator & Solar</h3><p lang="bn">IPS/ইনভার্টার, জেনারেটর লাইন, সোলার প্যানেল ও ব্যাটারি সেটআপ।</p><p lang="en">IPS/inverter, generator lines, solar panels and battery setup.</p></div>
+<div class="card"><div class="num">06 / SERVICE</div><div class="icon">🛡️</div><h3 lang="bn">সেফটি ও আর্থিং</h3><h3 lang="en">Safety & Earthing</h3><p lang="bn">আর্থিং, লাইটনিং প্রোটেকশন, RCCB/MCB সুরক্ষা ও সেফটি অডিট।</p><p lang="en">Earthing, lightning protection, RCCB/MCB safety and safety audits.</p></div>
+</div><p style="margin-top:28px"><a class="btn" href="/services.html"><span lang="bn">সব সার্ভিস দেখুন</span><span lang="en">View All Services</span></a></p></div></section>
 
 <section>
-<h2 lang="bn">কেন Mira International?</h2><h2 lang="en">Why Mira International?</h2>
-<div class="grid">
+<div class="kicker">Why Choose Us</div>
+<h2 lang="bn">কেন Mira International?</h2><h2 lang="en">Why Choose Mira International?</h2>
+<p class="sec-intro" lang="bn">কাজের মান, নিরাপত্তা ও গ্রাহকের বিশ্বাস — এই তিন ভিত্তির ওপর আমাদের প্রতিটি প্রজেক্ট।</p><p class="sec-intro" lang="en">Quality, safety and customer trust — the foundation of every project we deliver.</p>
+<div class="grid why-grid">
 <div class="card"><h3>✅ <span lang="bn">অভিজ্ঞ টিম</span><span lang="en">Experienced Team</span></h3><p lang="bn">ইন্ডাস্ট্রিয়াল ও বাসাবাড়ির কাজে দীর্ঘ অভিজ্ঞতা।</p><p lang="en">Long experience in industrial and residential electrical work.</p></div>
 <div class="card"><h3>⚡ <span lang="bn">দ্রুত রেসপন্স</span><span lang="en">Fast Response</span></h3><p lang="bn">কল বা WhatsApp করলেই দ্রুত সার্ভিসের ব্যবস্থা।</p><p lang="en">Quick service arrangement on call or WhatsApp.</p></div>
 <div class="card"><h3>💰 <span lang="bn">ন্যায্য দাম</span><span lang="en">Fair Price</span></h3><p lang="bn">কাজের আগে পরিষ্কার হিসাব, লুকানো খরচ নয়।</p><p lang="en">Clear estimate before work, no hidden cost.</p></div>
+<div class="card"><h3>🛡️ <span lang="bn">নিরাপত্তা প্রথম</span><span lang="en">Safety First</span></h3><p lang="bn">সঠিক আর্থিং, ব্রেকার ও সুরক্ষা ব্যবস্থা ছাড়া কোনো কাজ শেষ নয়।</p><p lang="en">No job is finished without proper earthing, breakers and protection.</p></div>
+<div class="card"><h3>🧭 <span lang="bn">পরিষ্কার পরিকল্পনা</span><span lang="en">Clear Planning</span></h3><p lang="bn">লোড হিসাব ও কাজের ধাপ আগে থেকে পরিষ্কার করে দেওয়া হয়।</p><p lang="en">Load calculation and work steps are explained before we start.</p></div>
+<div class="card"><h3>🤝 <span lang="bn">দায়িত্বশীল সাপোর্ট</span><span lang="en">Accountable Support</span></h3><p lang="bn">কাজের পরেও ফোন ও WhatsApp-এ সাপোর্ট পাওয়া যায়।</p><p lang="en">Support continues after the job, on phone and WhatsApp.</p></div>
 </div></section>
 
 <section id="ceo">
@@ -239,7 +261,9 @@ footer a{transition:color .25s}footer a:hover{color:#ffd34d!important}
 .ceo-quote{border-left:4px solid #ffc400;padding-left:16px;margin:18px 0;font-style:italic}
 @media(max-width:760px){.ceo-card{flex-direction:column;text-align:center;padding:34px 22px 40px}.ceo-photo{width:200px;height:200px}.ceo-quote{border-left:0;padding-left:0}}
 </style>
-<h2 lang="bn">আমাদের সিইও</h2><h2 lang="en">Meet Our CEO</h2>
+<div class="kicker">Leadership</div>
+<h2 lang="bn">আমাদের বোর্ড ও সিইও</h2><h2 lang="en">Our Board &amp; CEO</h2>
+<p class="board-note" lang="bn">Mira International-এর নেতৃত্ব সরাসরি প্রতিটি প্রজেক্টের মান ও নিরাপত্তার দায়িত্ব নেয় — যাতে গ্রাহক সবসময় একজন দায়িত্বশীল মানুষের সাথে কথা বলতে পারেন।</p><p class="board-note" lang="en">Mira International leadership takes direct responsibility for quality and safety on every project — so clients always deal with an accountable decision-maker.</p>
 <div class="ceo-card">
 <div class="ceo-photo-wrap"><img class="ceo-photo" src="ceo.jpg" alt="Sanjoy Kumer — CEO &amp; Owner, Mira International" loading="lazy" width="230" height="230"><span class="ceo-badge">CEO &amp; Owner</span></div>
 <div class="ceo-text">
@@ -254,7 +278,21 @@ footer a{transition:color .25s}footer a:hover{color:#ffd34d!important}
 <a class="btn wa" href="https://wa.me/8801888522515?text=Assalamu%20alaikum%2C%20amar%20electrical%20kaj%20lagbe" target="_blank" rel="noopener">💬 WhatsApp</a>
 </div></div></section>
 
+<div class="cta-band"><div class="cta-in">
+<div>
+<h2 lang="bn">এক জায়গায় সম্পূর্ণ ইলেকট্রিক্যাল সমাধান খুঁজছেন?</h2>
+<h2 lang="en">Looking for a One-Stop Electrical Solution?</h2>
+<p lang="bn">আজই কল বা WhatsApp করুন — Mira International টিম প্রস্তুত।</p>
+<p lang="en">Call or WhatsApp today — the Mira International team is ready.</p>
+</div>
+<div class="hero-actions">
+<a class="btn" href="tel:+8801888522515">📞 01888-522515</a>
+<a class="btn wa" href="https://wa.me/8801888522515?text=Assalamu%20alaikum%2C%20amar%20electrical%20kaj%20lagbe" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+</div></div>
+
 <section>
+<div class="kicker">Contact</div>
 <h2 lang="bn">যোগাযোগ</h2><h2 lang="en">Contact</h2>
 <div class="card">
 <p><strong>Mira International</strong></p>
@@ -377,12 +415,12 @@ document.querySelectorAll('.card').forEach((el,i)=>{
  el.style.transitionDelay=(i%3)*110+'ms';io.observe(el);});
 document.querySelectorAll('section h2').forEach(el=>{el.classList.add('reveal');io.observe(el)});
 // Scroll progress + header shrink + hero parallax
-const bar=document.getElementById('progress'),hdr=document.querySelector('header'),hero=document.querySelector('.hero');
+const bar=document.getElementById('progress'),hdr=document.querySelector('header'),hero=document.querySelector('.corp-hero');
 addEventListener('scroll',()=>{
  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  bar.style.width=(max?h.scrollTop/max*100:0)+'%';
  hdr.classList.toggle('scrolled',h.scrollTop>40);
- if(h.scrollTop<700)hero.style.backgroundPosition='50% '+(h.scrollTop*.18)+'px';
+ if(hero&&h.scrollTop<700)hero.style.backgroundPosition='50% '+(h.scrollTop*.18)+'px';
 },{passive:true});
 // Card tilt (desktop pointer only)
 if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.card').forEach(c=>{
