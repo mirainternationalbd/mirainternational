@@ -201,6 +201,34 @@ input,select,textarea{font-size:16px} /* prevents iOS zoom */
 }
 @media(prefers-reduced-motion:reduce){section::before{animation:none}}
 </style>
+
+<style id="mobile-pro-vfx">
+/* One-line adaptive header/topbar */
+.topbar{flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden;font-size:clamp(10px,2.6vw,13.5px);padding:7px clamp(8px,3vw,20px)}
+.topbar>*{min-width:0;overflow:hidden;text-overflow:ellipsis}
+header{flex-wrap:nowrap!important;gap:clamp(6px,2vw,16px);padding:10px clamp(8px,3vw,20px)!important}
+.logo{white-space:nowrap;font-size:clamp(15px,4.2vw,24px)!important;flex:0 1 auto}
+nav{display:flex;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-width:0}
+nav::-webkit-scrollbar{display:none}
+nav a{margin:0 clamp(4px,1.4vw,10px)!important;font-size:clamp(11px,2.8vw,15px)}
+header>div{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+header .lang{white-space:nowrap;font-size:clamp(10px,2.6vw,14px);padding:7px 9px;width:auto!important}
+header .btn.call{white-space:nowrap;font-size:clamp(11px,2.8vw,15px);padding:8px 10px;width:auto!important}
+@media(max-width:640px){
+ .topbar span:first-child{display:none}
+ nav a:nth-child(3){display:none} /* About hidden on tiny screens, in footer/menu pages */
+ .btn,button{width:auto}
+ .hero-actions .btn{flex:1 1 140px}
+}
+@media(max-width:400px){nav a:nth-child(2){display:none}header .btn.call{font-size:0}header .btn.call::after{content:"📞 Call";font-size:12px}}
+/* click VFX */
+.click-spark{position:fixed;z-index:9999;pointer-events:none;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#fff7cc,#ffc400 55%,transparent 70%);box-shadow:0 0 14px #ffc400;animation:sparkFly .65s ease-out forwards}
+@keyframes sparkFly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.click-ring{position:fixed;z-index:9998;pointer-events:none;border:2px solid rgba(255,196,0,.9);border-radius:50%;transform:translate(-50%,-50%);animation:ringGrow .55s ease-out forwards}
+@keyframes ringGrow{from{width:8px;height:8px;opacity:1}to{width:90px;height:90px;opacity:0}}
+.btn,button,a{transition:transform .15s ease}
+.btn:active,button:active{transform:scale(.96)}
+</style>
 </head>
 <body><div id="progress"></div>
 <div class="topbar"><span>📍 Road 17/A, Sector-12, Uttara, Dhaka</span><span><span lang="bn">সপ্তাহে ৭ দিন সার্ভিস</span><span lang="en">Service 7 days a week</span> &nbsp;•&nbsp; <a href="tel:+8801888522515">📞 01888-522515</a></span></div>
@@ -757,4 +785,33 @@ if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.card').forEac
   x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
   c.style.transform=`translateY(-7px) perspective(800px) rotateX(${-y*5}deg) rotateY(${x*5}deg)`;});
  c.addEventListener('mouseleave',()=>c.style.transform='');});
-</script></body></html>
+</script>
+<script id="click-sfx-vfx">
+(function(){
+ let ctx;
+ function sound(){
+  try{
+   ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+   if(ctx.state==='suspended')ctx.resume();
+   const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
+   o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(1320,t+.08);
+   g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);
+   o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.17);
+  }catch(e){}
+ }
+ document.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('a,button,.card,.service-card,.why-card,.contact-card,input,select');
+  if(!el)return;
+  sound();
+  const r=document.createElement('span');r.className='click-ring';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),600);
+  for(let i=0;i<10;i++){
+   const s=document.createElement('span');s.className='click-spark';
+   s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+   const a=Math.random()*Math.PI*2,d=35+Math.random()*55;
+   s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d-20+'px');
+   document.body.appendChild(s);setTimeout(()=>s.remove(),700);
+  }
+ },{passive:true});
+})();
+</script>
+</body></html>
