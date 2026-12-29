@@ -157,6 +157,50 @@ section{max-width:1180px;padding:72px 20px}
 @media(max-width:900px){.hero-wrap{grid-template-columns:1fr;padding-top:58px}.about-grid{grid-template-columns:1fr}.grid,.why-grid{grid-template-columns:1fr 1fr}.stats-in{grid-template-columns:1fr 1fr}.stat{border-top:1px solid var(--line)}}
 @media(max-width:580px){.grid,.why-grid,.pillars{grid-template-columns:1fr}section{padding:52px 18px}.topbar{justify-content:center;text-align:center}.ceo-photo{width:220px;height:280px}}
 </style>
+
+<style id="lighting-responsive">
+/* Lighting border + responsive pro UI */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+img,iframe,video{max-width:100%}
+section,.card,.service-card,.why-card,.contact-card,.ceo-card,.board-card,form,.hero-card{
+ position:relative;
+}
+section::before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(90deg,transparent,rgba(245,179,1,.35),transparent) top/200% 2px no-repeat,
+            linear-gradient(90deg,transparent,rgba(56,189,248,.30),transparent) bottom/200% 2px no-repeat;
+ animation:borderLight 6s linear infinite;opacity:.8;z-index:1;
+}
+@keyframes borderLight{0%{background-position:-100% 0,200% 100%}100%{background-position:200% 0,-100% 100%}}
+.card,.service-card,.why-card,.contact-card{
+ border:1px solid rgba(245,179,1,.35)!important;
+ box-shadow:0 0 0 1px rgba(255,255,255,.04),0 10px 35px rgba(2,12,27,.35),0 0 22px rgba(245,179,1,.12);
+ transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.card:hover,.service-card:hover,.why-card:hover,.contact-card:hover{
+ transform:translateY(-6px);
+ border-color:rgba(245,179,1,.85)!important;
+ box-shadow:0 18px 45px rgba(2,12,27,.45),0 0 32px rgba(245,179,1,.35),0 0 18px rgba(56,189,248,.22);
+}
+button,.btn,a.btn,input,select,textarea{max-width:100%}
+input,select,textarea{font-size:16px} /* prevents iOS zoom */
+@media(max-width:900px){
+ h1{font-size:clamp(30px,9vw,44px)!important;line-height:1.15!important}
+ h2{font-size:clamp(24px,7vw,34px)!important;line-height:1.2!important}
+ section{padding-left:16px!important;padding-right:16px!important}
+}
+@media(max-width:600px){
+ body{font-size:15px}
+ .btn,button{width:100%;justify-content:center;text-align:center}
+ header,nav{flex-wrap:wrap}
+}
+@media(min-width:1400px){
+ section>.wrap,section>.container{max-width:1320px;margin-inline:auto}
+}
+@media(prefers-reduced-motion:reduce){section::before{animation:none}}
+</style>
 </head>
 <body><div id="progress"></div>
 <div class="topbar"><span>📍 Road 17/A, Sector-12, Uttara, Dhaka</span><span><span lang="bn">সপ্তাহে ৭ দিন সার্ভিস</span><span lang="en">Service 7 days a week</span> &nbsp;•&nbsp; <a href="tel:+8801888522515">📞 01888-522515</a></span></div>
