@@ -229,6 +229,27 @@ header .btn.call{white-space:nowrap;font-size:clamp(11px,2.8vw,15px);padding:8px
 .btn,button,a{transition:transform .15s ease}
 .btn:active,button:active{transform:scale(.96)}
 </style>
+<style id="wow-tasteful">
+/* Wow, tasteful: premium light, depth, motion — never noisy */
+::selection{background:#ffc400;color:#081c38}
+body{background:linear-gradient(180deg,#fff,#f7f9fd 45%,#fff)}
+.corp-hero{background-size:180% 180%;animation:heroBreath 16s ease-in-out infinite alternate}
+@keyframes heroBreath{to{background-position:85% 45%}}
+.corp-hero h1 .gold{background:linear-gradient(100deg,#ffc400,#fff0b3 45%,#ff9d00 70%,#ffc400);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldFlow 5s linear infinite}
+@keyframes goldFlow{to{background-position:220% 0}}
+.quote-card{position:relative;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
+.quote-card:hover{transform:translateY(-6px);box-shadow:0 42px 90px rgba(0,0,0,.46),0 0 0 1px rgba(255,196,0,.35),0 0 42px rgba(255,157,0,.22)}
+.stat b{background:linear-gradient(180deg,#123c73,#081c38);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card,.pillar{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s,border-color .4s;will-change:transform}
+.pillar:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(8,28,56,.13),0 0 26px rgba(255,157,0,.16)}
+.ceo-card{box-shadow:0 30px 80px rgba(8,28,56,.18),0 0 44px rgba(255,157,0,.14)}
+.ceo-photo{transition:transform .8s cubic-bezier(.22,1,.36,1),filter .8s}
+.ceo-card:hover .ceo-photo{transform:scale(1.035);filter:saturate(1.08) contrast(1.04)}
+.btn{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+#cursorGlow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:2;left:0;top:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,196,0,.10),rgba(56,189,248,.05) 42%,transparent 68%);mix-blend-mode:multiply;opacity:0;transition:opacity .4s}
+@media(hover:none),(max-width:820px){#cursorGlow{display:none}.quote-card:hover,.pillar:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.corp-hero,.corp-hero h1 .gold{animation:none}#cursorGlow{display:none}}
+</style>
 </head>
 <body><div id="progress"></div>
 <div class="topbar"><span>📍 Road 17/A, Sector-12, Uttara, Dhaka</span><span><span lang="bn">সপ্তাহে ৭ দিন সার্ভিস</span><span lang="en">Service 7 days a week</span> &nbsp;•&nbsp; <a href="tel:+8801888522515">📞 01888-522515</a></span></div>
@@ -812,6 +833,34 @@ if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.card').forEac
    document.body.appendChild(s);setTimeout(()=>s.remove(),700);
   }
  },{passive:true});
+})();
+</script>
+<script id="wow-tasteful-js">
+(function(){
+ var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(fine&&!reduced){
+  var glow=document.createElement('div');glow.id='cursorGlow';document.body.appendChild(glow);
+  var gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy;
+  addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;glow.style.opacity='1'},{passive:true});
+  (function loop(){gx+=(tx-gx)*.08;gy+=(ty-gy)*.08;glow.style.left=gx+'px';glow.style.top=gy+'px';requestAnimationFrame(loop)})();
+  document.querySelectorAll('.card,.pillar,.quote-card').forEach(function(el){
+   el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(900px) rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg) translateY(-5px)'});
+   el.addEventListener('pointerleave',function(){el.style.transform=''});
+  });
+ }
+ // Tasteful count-up for numeric stats when visible
+ var nums=[].slice.call(document.querySelectorAll('.stat b'));
+ if('IntersectionObserver' in window&&!reduced){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+   if(!en.isIntersecting)return;io.unobserve(en.target);
+   var el=en.target,node=el.firstChild;if(!node)return;
+   var target=parseInt((node.textContent||'').replace(/[^0-9]/g,''),10);if(!target)return;
+   var t0=performance.now();
+   (function tick(t){var p=Math.min(1,(t-t0)/1100);p=1-Math.pow(1-p,3);node.textContent=String(Math.round(target*p)).padStart(2,'0');if(p<1)requestAnimationFrame(tick)})(t0);
+  })},{threshold:.5});
+  nums.forEach(function(n){io.observe(n)});
+ }
 })();
 </script>
 </body></html>
