@@ -647,85 +647,52 @@ wa.href='https://wa.me/8801888522515?text='+encodeURIComponent('Assalamu alaikum
 
 <section id="globe-map">
 <style>
-#globe-map{max-width:none;width:100%;margin:0;position:relative;text-align:center;padding:72px 20px 66px;color:#fff;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 38%,#123c73 0%,#0b1f3a 52%,#050f22 100%)}
-#globe-map:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.85) 1px,transparent 1.7px),radial-gradient(rgba(160,205,255,.7) 1px,transparent 1.6px);background-size:110px 110px,170px 170px;background-position:0 0,55px 80px;opacity:.35;animation:starDrift 26s linear infinite;pointer-events:none}
+#globe-map{max-width:none;width:100%;margin:0;position:relative;text-align:center;padding:64px 18px 60px;color:#fff;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 30%,#123c73 0%,#0b1f3a 52%,#050f22 100%)}
+#globe-map:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.85) 1px,transparent 1.7px),radial-gradient(rgba(160,205,255,.7) 1px,transparent 1.6px);background-size:110px 110px,170px 170px;background-position:0 0,55px 80px;opacity:.32;animation:starDrift 26s linear infinite;pointer-events:none}
 @keyframes starDrift{to{background-position:110px 220px,225px 420px}}
 #globe-map>*{position:relative;z-index:1}
-#globe-map .globe-title{color:#fff!important;font-size:clamp(30px,5vw,46px);font-weight:900;line-height:1.25;margin:0 auto 14px;text-shadow:0 3px 26px rgba(56,182,255,.55)}
-#globe-map .globe-title:after{margin:12px auto 0;width:110px}
+#globe-map .globe-title{color:#fff!important;font-size:clamp(28px,5vw,44px);font-weight:900;line-height:1.25;margin:0 auto 8px;text-shadow:0 3px 26px rgba(56,182,255,.55)}
 #globe-map [lang=en]{display:none}
 body.en #globe-map [lang=en]{display:block}
 body.en #globe-map [lang=bn]{display:none}
-#globe-map .globe-hint{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,#ffd34d,#ffc400,#ff8a00);color:#111;font-size:clamp(17px,2.6vw,22px);font-weight:900;padding:13px 28px;border-radius:999px;box-shadow:0 14px 38px rgba(255,157,0,.48),inset 0 1px 0 rgba(255,255,255,.65);animation:hintPulse 1.9s ease-in-out infinite}
-body.en #globe-map .globe-hint[lang=en]{display:inline-flex}
-@keyframes hintPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045);box-shadow:0 18px 48px rgba(255,157,0,.68),inset 0 1px 0 rgba(255,255,255,.65)}}
-.globe-hint .tap{font-size:24px;animation:tapBounce 1.15s ease-in-out infinite}
-@keyframes tapBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-.earth-wrap{--earth:clamp(240px,42vw,320px);position:relative;display:block;width:var(--earth);height:var(--earth);margin:38px auto 8px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .45s cubic-bezier(.22,1,.36,1)}
-.earth-wrap:hover{transform:scale(1.035)}
-.earth-wrap:active{transform:scale(.975)}
-.earth-wrap:focus-visible{outline:3px solid #ffd34d;outline-offset:10px;border-radius:50%}
-.earth-wrap.zooming{animation:earthZoom .85s cubic-bezier(.22,1,.36,1)}
-@keyframes earthZoom{0%{transform:scale(1)}38%{transform:scale(1.22) rotate(-4deg)}100%{transform:scale(1.05)}}
-.earth{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#0a3d7a;box-shadow:0 34px 80px rgba(0,0,0,.62),0 0 0 2px rgba(140,205,255,.55),0 0 74px rgba(56,150,255,.62),inset -34px -26px 64px rgba(0,0,10,.72),inset 20px 16px 44px rgba(190,230,255,.34)}
-.earth-surface{position:absolute;inset:0;border-radius:50%;background-color:#1160b8;background-image:url("https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-blue-marble.jpg");background-size:auto 100%;background-repeat:repeat-x;background-position:0 50%;animation:earthRotate 30s linear infinite;filter:saturate(1.18) contrast(1.05)}
+.map-head{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.earth-mini{--earth:92px;position:relative;flex:0 0 auto;width:var(--earth);height:var(--earth)}
+.earth-mini .earth{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#0a3d7a;box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 0 2px rgba(140,205,255,.55),0 0 42px rgba(56,150,255,.6),inset -16px -12px 32px rgba(0,0,10,.72)}
+.earth-mini .earth-surface{position:absolute;inset:0;border-radius:50%;background-color:#1160b8;background-image:url("https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-blue-marble.jpg");background-size:auto 100%;background-repeat:repeat-x;background-position:0 50%;animation:earthRotate 26s linear infinite;filter:saturate(1.18) contrast(1.05)}
 @keyframes earthRotate{to{background-position:calc(var(--earth) * -2) 50%}}
-.earth-clouds{position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(ellipse 42% 13% at 30% 30%,rgba(255,255,255,.78),transparent 70%),radial-gradient(ellipse 52% 15% at 68% 52%,rgba(255,255,255,.62),transparent 72%),radial-gradient(ellipse 38% 11% at 42% 74%,rgba(255,255,255,.55),transparent 70%),radial-gradient(ellipse 30% 9% at 80% 24%,rgba(255,255,255,.5),transparent 70%);animation:cloudDrift 17s ease-in-out infinite alternate}
-@keyframes cloudDrift{to{transform:translateX(4.5%) translateY(-1.5%)}}
-.earth-shade{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 27%,rgba(255,255,255,.42),transparent 42%),linear-gradient(102deg,transparent 46%,rgba(2,8,28,.18) 68%,rgba(1,4,18,.66) 100%);box-shadow:inset -30px -22px 58px rgba(0,0,12,.68),inset 16px 14px 38px rgba(200,235,255,.30)}
-.earth-pin{position:absolute;width:15px;height:15px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#ffd34d,#ff8a00);border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.5);z-index:3}
-.earth-pin:after{content:"";position:absolute;inset:3px;border-radius:50%;background:#0b1f3a}
-.pin-bd{left:57%;top:39%}.pin-in{left:49%;top:44%;width:12px;height:12px}
-.pin-pulse{position:absolute;left:calc(57% - 13px);top:calc(39% - 13px);width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,196,0,.9);animation:pinPulse 2s ease-out infinite;z-index:2}
-@keyframes pinPulse{0%{transform:scale(.35);opacity:1}100%{transform:scale(1.25);opacity:0}}
-.earth-orbit{position:absolute;inset:-9%;border-radius:50%;border:2px dashed rgba(255,196,0,.42);animation:spin 22s linear infinite;pointer-events:none}
-.earth-orbit:before{content:"";position:absolute;top:7%;left:12%;width:11px;height:11px;border-radius:50%;background:#ffd34d;box-shadow:0 0 18px 5px rgba(255,196,0,.75)}
-.earth-ring{position:absolute;inset:-3%;border-radius:50%;border:2px solid rgba(120,200,255,.55);opacity:0;pointer-events:none}
-.earth-wrap.zooming .earth-ring{animation:ringBurst .85s ease-out}
-@keyframes ringBurst{0%{opacity:1;transform:scale(.92)}100%{opacity:0;transform:scale(1.42)}}
-.globe-sub{color:#cfe6ff;font-size:17px;font-weight:700;margin-top:16px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
-#mapPanel{display:none;max-width:920px;margin:34px auto 0;background:linear-gradient(155deg,#0d2c56,#071a33 72%);color:#fff;border:1.5px solid rgba(255,196,0,.5);border-radius:24px;padding:30px;text-align:left;box-shadow:0 34px 80px rgba(0,0,0,.55),0 0 36px rgba(56,182,255,.18)} #mapPanel a{color:#ffd34d} #mapPanel iframe{box-shadow:0 18px 44px rgba(0,0,0,.45)}
-#mapPanel.open{display:block;animation:panelIn .75s cubic-bezier(.22,1,.36,1) both}
-@keyframes panelIn{0%{opacity:0;transform:translateY(46px) scale(.94)}60%{opacity:1;transform:translateY(-6px) scale(1.008)}100%{opacity:1;transform:none}}
-#mapPanel h3{margin:16px 0 6px;font-size:20px}
-#mapPanel h3:first-child{margin-top:0}
-.mapbtn{display:inline-block;margin:10px 8px 4px 0;padding:13px 20px;border-radius:999px;background:linear-gradient(90deg,#ffd34d,#ff9d00);color:#0b1f3a;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(255,157,0,.35);transition:transform .25s,box-shadow .25s}
+.earth-mini .earth-orbit{position:absolute;inset:-9%;border-radius:50%;border:2px dashed rgba(255,196,0,.45);animation:spin 22s linear infinite;pointer-events:none}
+.globe-sub{color:#cfe6ff;font-size:17px;font-weight:700;margin:4px 0 0;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.live-map-frame{position:relative;max-width:1080px;margin:0 auto;padding:5px;border-radius:22px;background:linear-gradient(120deg,#38b6ff,#ffd34d,#ff8a00,#38b6ff);background-size:300% 300%;animation:frameFlow 7s ease infinite;box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 44px rgba(56,182,255,.35)}
+@keyframes frameFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.live-map-inner{position:relative;border-radius:18px;overflow:hidden;background:#0b1f3a;aspect-ratio:4/3;max-height:760px}
+.live-map-inner iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.map-live-badge{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(5,15,34,.88);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,211,77,.65);pointer-events:none}
+.map-live-badge i{width:10px;height:10px;border-radius:50%;background:#22e07a;box-shadow:0 0 0 0 rgba(34,224,122,.7);animation:livePulse 1.8s ease-out infinite}
+@keyframes livePulse{70%{box-shadow:0 0 0 12px rgba(34,224,122,0)}100%{box-shadow:0 0 0 0 rgba(34,224,122,0)}}
+.map-actions{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.mapbtn{display:inline-block;padding:13px 22px;border-radius:999px;background:linear-gradient(90deg,#ffd34d,#ff9d00);color:#0b1f3a;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(255,157,0,.35);transition:transform .25s,box-shadow .25s}
 .mapbtn:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(255,157,0,.5)}
-@media(max-width:560px){#mapPanel{padding:20px}.earth-wrap{margin-top:30px}}
+@media(max-width:640px){#globe-map{padding:48px 12px 46px}.live-map-inner{aspect-ratio:1/1}.earth-mini{--earth:72px}}
+@media(prefers-reduced-motion:reduce){.live-map-frame,.earth-mini .earth-surface,.earth-mini .earth-orbit,.map-live-badge i{animation:none}}
 </style>
 <svg class="section-vector vector-circuit" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 H280 L360 230 H840 L920 150 H1200"/><path class="gold" d="M0 500 H300 L380 420 H820 L900 500 H1200"/><circle cx="280" cy="150" r="5"/><circle cx="840" cy="230" r="5"/><circle cx="380" cy="420" r="5"/></svg>
-<h2 class="globe-title" lang="bn">আমাদের ঠিকানা — ম্যাপে দেখুন</h2><h2 class="globe-title" lang="en">Our Address — View on Map</h2>
-<p class="globe-hint" lang="bn"><span class="tap">👆</span> পৃথিবীতে ক্লিক করুন — ম্যাপ খুলবে</p>
-<p class="globe-hint" lang="en"><span class="tap">👆</span> Click the Earth — open the map</p>
-<button type="button" class="earth-wrap" id="globeBtn" aria-expanded="false" aria-controls="mapPanel" aria-label="পৃথিবীতে ক্লিক করুন — সার্ভিস ম্যাপ খুলুন / Click the Earth to open the service map">
-<span class="earth-orbit" aria-hidden="true"></span>
-<span class="earth" aria-hidden="true"><span class="earth-surface"></span><span class="earth-clouds"></span><span class="earth-shade"></span><span class="pin-pulse"></span><span class="earth-pin pin-in"></span><span class="earth-pin pin-bd"></span></span>
-<span class="earth-ring" aria-hidden="true"></span>
-</button>
-<p class="globe-sub" lang="bn">📍 Road 17/A, Sector-12, Uttara, Dhaka</p>
-<p class="globe-sub" lang="en">📍 Road 17/A, Sector-12, Uttara, Dhaka</p>
-<div id="mapPanel">
-<h3>📍 Mira International</h3><p>Road 17/A, Sector-12, Uttara, Dhaka, Bangladesh<br>📞 <a href="tel:+8801888522515">01888-522515</a></p>
-<a class="mapbtn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Road+17%2FA+Sector-12+Uttara+Dhaka">🗺️ Google Map-এ ঠিকানা দেখুন</a>
-<iframe title="Mira International Map" loading="lazy" style="width:100%;height:320px;border:0;border-radius:14px;margin-top:16px" src="https://www.google.com/maps?q=Road%2017%2FA%20Sector-12%20Uttara%20Dhaka&output=embed"></iframe>
+<div class="map-head">
+<span class="earth-mini" aria-hidden="true"><span class="earth-orbit"></span><span class="earth"><span class="earth-surface"></span></span></span>
+<span>
+<h2 class="globe-title" lang="bn">আমাদের ঠিকানা — লাইভ ম্যাপ</h2><h2 class="globe-title" lang="en">Our Address — Live Map</h2>
+<p class="globe-sub">📍 Road 17/A, Sector-12, Uttara, Dhaka</p>
+</span>
 </div>
-<script>
-(function(){
-var btn=document.getElementById('globeBtn'),panel=document.getElementById('mapPanel'),busy=false;
-btn.addEventListener('click',function(){
- if(busy)return;
- if(panel.classList.contains('open')){
-  panel.classList.remove('open');btn.setAttribute('aria-expanded','false');return;
- }
- busy=true;btn.classList.remove('zooming');void btn.offsetWidth;btn.classList.add('zooming');
- setTimeout(function(){
-  panel.classList.add('open');btn.setAttribute('aria-expanded','true');
-  panel.scrollIntoView({behavior:'smooth',block:'center'});
-  busy=false;
- },620);
-});
-})();
-</script>
+<div class="live-map-frame">
+<div class="live-map-inner">
+<span class="map-live-badge"><i></i><span lang="bn">লাইভ ম্যাপ</span><span lang="en">LIVE MAP</span></span>
+<iframe title="Mira International — Road 17/A, Sector-12, Uttara, Dhaka" src="https://www.google.com/maps?q=Road%2017%2FA%2C%20Sector-12%2C%20Uttara%2C%20Dhaka&z=16&output=embed" loading="eager" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+</div>
+<div class="map-actions">
+<a class="mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Road+17%2FA+Sector-12+Uttara+Dhaka">🗺️ <span lang="bn">Google Map-এ খুলুন</span><span lang="en">Open in Google Maps</span></a>
+<a class="mapbtn" href="tel:+8801888522515">📞 01888-522515</a>
+</div>
 </section>
 <footer><p>© Mira International — Electrical &amp; Electrician Service, Uttara, Dhaka | 01888-522515</p><p style="margin-top:10px"><a href="/" style="color:#ffc400;text-decoration:none;margin:0 8px">Home</a><a href="/services.html" style="color:#ffc400;text-decoration:none;margin:0 8px">All Mira Services</a><a href="/about.html" style="color:#ffc400;text-decoration:none;margin:0 8px">About</a><a href="/contacts.html" style="color:#ffc400;text-decoration:none;margin:0 8px">Contacts</a></p></footer>
 <a class="float" href="https://wa.me/8801888522515" target="_blank" rel="noopener">💬 WhatsApp</a>
