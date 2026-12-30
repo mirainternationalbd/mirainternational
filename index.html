@@ -669,6 +669,9 @@ body.en #globe-map [lang=bn]{display:none}
 .map-live-badge{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(5,15,34,.88);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,211,77,.65);pointer-events:none}
 .map-live-badge i{width:10px;height:10px;border-radius:50%;background:#22e07a;box-shadow:0 0 0 0 rgba(34,224,122,.7);animation:livePulse 1.8s ease-out infinite}
 @keyframes livePulse{70%{box-shadow:0 0 0 12px rgba(34,224,122,0)}100%{box-shadow:0 0 0 0 rgba(34,224,122,0)}}
+.map-pin-label{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 28px);background:rgba(5,15,34,.92);color:#fff;font-weight:800;font-size:15px;line-height:1.35;padding:10px 16px;border-radius:16px;border:1px solid rgba(255,211,77,.75);box-shadow:0 16px 40px rgba(0,0,0,.45),0 0 24px rgba(56,182,255,.35);text-align:left;pointer-events:none}
+.map-pin-label .pin{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffd34d,#ff8a00);font-size:17px;box-shadow:0 0 0 0 rgba(255,157,0,.55);animation:livePulse 1.8s ease-out infinite}
+.map-pin-label small{display:block;color:#cfe6ff;font-weight:700;font-size:12px}
 .map-actions{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding-inline:18px}
 .mapbtn{display:inline-block;padding:13px 22px;border-radius:999px;background:linear-gradient(90deg,#ffd34d,#ff9d00);color:#0b1f3a;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(255,157,0,.35);transition:transform .25s,box-shadow .25s}
 .mapbtn:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(255,157,0,.5)}
@@ -686,7 +689,8 @@ body.en #globe-map [lang=bn]{display:none}
 <div class="live-map-frame">
 <div class="live-map-inner">
 <span class="map-live-badge"><i></i><span lang="bn">লাইভ ম্যাপ</span><span lang="en">LIVE MAP</span></span>
-<iframe title="Mira International — Road 17/A, Sector-12, Uttara, Dhaka" src="https://www.google.com/maps?q=Road%2017%2FA%2C%20Sector-12%2C%20Uttara%2C%20Dhaka&z=16&output=embed" loading="eager" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+<iframe title="Mira International — Road 17/A, Sector-12, Uttara, Dhaka" src="https://www.google.com/maps?q=Road%2017%2FA%2C%20Sector-12%2C%20Uttara%2C%20Dhaka&ll=23.8759,90.3795&z=2&output=embed" loading="eager" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+<span class="map-pin-label"><span class="pin">📍</span><span>Mira International<small>Road 17/A, Sector-12, Uttara, Dhaka, Bangladesh</small></span></span>
 </div>
 </div>
 <div class="map-actions">
