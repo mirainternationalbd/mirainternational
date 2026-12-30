@@ -409,7 +409,7 @@ body{background:linear-gradient(180deg,#fff,#f7f9fd 45%,#fff)}
 @keyframes streakMove{to{transform:translateX(240px)}}
 #contact:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,190,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,255,.07) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse 85% 90% at 50% 45%,#000 30%,transparent 100%);animation:gridMove 22s linear infinite;pointer-events:none}
 @keyframes gridMove{to{background-position:54px 108px,108px 54px}}
-.contact-orb{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;pointer-events:none}
+.contact-orb{position:absolute;border-radius:50%;opacity:.5;pointer-events:none}
 .orb-a{width:380px;height:380px;left:-120px;top:-140px;background:radial-gradient(circle,#1f7ae0,transparent 68%);animation:orbFloat 11s ease-in-out infinite alternate}
 .orb-b{width:340px;height:340px;right:-100px;bottom:-150px;background:radial-gradient(circle,#ff9d00,transparent 68%);opacity:.38;animation:orbFloat 13s ease-in-out infinite alternate-reverse}
 @keyframes orbFloat{to{transform:translate(56px,42px) scale(1.14)}}
@@ -490,20 +490,6 @@ section[id]{scroll-margin-top:120px}
 .booking-note{grid-column:1/-1;text-align:center;color:#b9d6f5;font-size:15px;line-height:1.7;margin:0}
 .booking-success{display:none;grid-column:1/-1;text-align:center;background:linear-gradient(120deg,rgba(46,230,107,.2),rgba(56,182,255,.16));border:1.5px solid rgba(46,230,107,.65);color:#eafff1;font-weight:800;border-radius:18px;padding:17px 20px;line-height:1.7}
 .booking-success.show{display:block;animation:panelIn .7s cubic-bezier(.22,1,.36,1) both}
-/* ===== Flying bird ===== */
-#birdFly{position:fixed;left:0;top:0;width:150px;height:110px;z-index:9999;pointer-events:none;opacity:0;will-change:transform,opacity}
-#birdFly.flying{animation:birdFlight 2.1s cubic-bezier(.3,.6,.3,1) forwards}
-@keyframes birdFlight{0%{opacity:0;transform:translate(var(--bx,40vw),var(--by,70vh)) scale(.45) rotate(-8deg)}10%{opacity:1}34%{transform:translate(calc(var(--bx,40vw) + 16vw),calc(var(--by,70vh) - 26vh)) scale(1.05) rotate(4deg)}62%{transform:translate(calc(var(--bx,40vw) + 38vw),calc(var(--by,70vh) - 44vh)) scale(.82) rotate(-3deg)}100%{opacity:0;transform:translate(112vw,-16vh) scale(.28) rotate(7deg)}}
-#birdFly svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 16px 22px rgba(0,0,0,.4))}
-.bird-wing{transform-origin:62px 52px;animation:wingFlap .32s ease-in-out infinite alternate}
-.bird-wing2{transform-origin:70px 58px;animation:wingFlap .32s ease-in-out infinite alternate-reverse;opacity:.75}
-@keyframes wingFlap{from{transform:rotate(26deg)}to{transform:rotate(-38deg)}}
-.bird-tail{transform-origin:34px 62px;animation:tailWag .4s ease-in-out infinite alternate}
-@keyframes tailWag{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
-.feather{position:fixed;z-index:9998;pointer-events:none;font-size:20px;opacity:0;animation:featherFall 1.7s ease-out forwards}
-@keyframes featherFall{0%{opacity:0;transform:translate(0,0) rotate(0)}18%{opacity:1}100%{opacity:0;transform:translate(var(--fx,30px),110px) rotate(230deg)}}
-@media(max-width:720px){.booking-form{grid-template-columns:1fr}#birdFly{width:118px;height:88px}}
-@media(prefers-reduced-motion:reduce){#birdFly.flying{animation-duration:.4s}.bird-wing,.bird-wing2,.bird-tail{animation:none}}
 
 @media(max-width:900px){.contact-grid{grid-template-columns:1fr}.contact-card{text-align:center}.contact-icon{margin-left:auto;margin-right:auto}}
 @media(prefers-reduced-motion:reduce){#contact *,#contact:before{animation:none!important}.contact-card,.contact-area{opacity:1;transform:none}}
@@ -518,13 +504,13 @@ section[id]{scroll-margin-top:120px}
 <p class="contact-sub" lang="en">For industrial, commercial or house wiring — call or WhatsApp now. The Mira International team is ready.</p>
 <div class="contact-grid">
 <a class="contact-card" href="https://www.google.com/maps/search/?api=1&amp;query=Road+17%2FA+Sector-12+Uttara+Dhaka" target="_blank" rel="noopener">
-<div class="contact-icon icon-pin"><span>📍</span></div>
+<div class="contact-icon icon-pin"><span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" fill="#ffc400"/><circle cx="12" cy="10" r="3" fill="#0b1f3a"/></svg></span></div>
 <h3 lang="bn">আমাদের ঠিকানা</h3><h3 lang="en">Our Address</h3>
 <p><strong>Mira International</strong><br>Road 17/A, Sector-12,<br>Uttara, Dhaka, Bangladesh</p>
 <span class="contact-go"><span lang="bn">ম্যাপে দেখুন</span><span lang="en">View on Map</span> →</span>
 </a>
 <a class="contact-card" href="tel:+8801888522515">
-<div class="contact-icon icon-call"><span>📞</span></div>
+<div class="contact-icon icon-call"><span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="#ffd34d"/></svg></span></div>
 <h3 lang="bn">এখনই কল করুন</h3><h3 lang="en">Call Us Now</h3>
 <p class="big">01888-522515</p>
 <p lang="bn">কাজের বিবরণ জানান, আমরা দ্রুত হিসাব দেব।</p>
@@ -532,7 +518,7 @@ section[id]{scroll-margin-top:120px}
 <span class="contact-go"><span lang="bn">কল করুন</span><span lang="en">Tap to Call</span> →</span>
 </a>
 <a class="contact-card" href="https://wa.me/8801888522515?text=Assalamu%20alaikum%2C%20amar%20electrical%20kaj%20lagbe" target="_blank" rel="noopener">
-<div class="contact-icon icon-wa"><span>💬</span></div>
+<div class="contact-icon icon-wa"><span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="#25d366"/><path d="M8.5 8.5c.5 3 4 6.5 7 7l1-2-3-1.2-1 .8a8 8 0 0 1-2.3-2.3l.8-1L9.8 7 8.5 8.5Z" fill="#fff"/></svg></span></div>
 <h3>WhatsApp</h3>
 <p class="big">01888-522515</p>
 <p lang="bn">ছবি বা কাজের বিবরণ পাঠিয়ে দিন, উত্তর পাবেন দ্রুত।</p>
@@ -586,7 +572,7 @@ section[id]{scroll-margin-top:120px}
 <div class="field full"><label for="bkMsg">💬 <span lang="bn">কাজের বিবরণ</span><span lang="en">Job Details</span></label>
 <textarea id="bkMsg" name="message" placeholder="কাজ সম্পর্কে লিখুন / Describe your work"></textarea></div>
 <div class="booking-success" id="bookingSuccess" role="status"></div>
-<button class="send-btn" type="submit" id="bookingSend"><span class="env">✉️</span> <span lang="bn">মেইল পাঠান</span><span lang="en">Send Email</span> 🕊️</button>
+<button class="send-btn" type="submit" id="bookingSend"><span class="env">✉️</span> <span lang="bn">মেইল পাঠান</span><span lang="en">Send Email</span></button>
 <div class="booking-alt">
 <a href="#" id="bookingWa" target="_blank" rel="noopener">💬 <span lang="bn">WhatsApp-এ পাঠান</span><span lang="en">Send on WhatsApp</span></a>
 <a href="tel:+8801888522515">📞 <span lang="bn">সরাসরি কল</span><span lang="en">Call Directly</span> — 01888-522515</a>
@@ -595,18 +581,6 @@ section[id]{scroll-margin-top:120px}
 <p class="booking-note" lang="en">One tap sends the email straight to us.</p>
 </form>
 </div>
-<div id="birdFly" aria-hidden="true"><svg viewBox="0 0 150 110" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="birdBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dbeafe"/><stop offset="1" stop-color="#93c5fd"/></linearGradient>
-<linearGradient id="birdWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd34d"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs>
-<g class="bird-tail"><path d="M38 62 L8 48 L16 66 L6 76 L40 74 Z" fill="#38b6ff"/></g>
-<path class="bird-wing2" d="M70 58 Q44 18 12 16 Q38 44 58 66 Z" fill="#7dd3fc"/>
-<ellipse cx="72" cy="62" rx="38" ry="22" fill="url(#birdBody)"/>
-<path class="bird-wing" d="M62 54 Q44 6 6 2 Q30 40 50 64 Z" fill="url(#birdWing)"/>
-<circle cx="106" cy="46" r="17" fill="url(#birdBody)"/>
-<circle cx="111" cy="42" r="3.2" fill="#0b1f3a"/>
-<path d="M121 44 L140 50 L121 56 Z" fill="#ff8a00"/>
-<g transform="rotate(-9 128 66)"><rect x="108" y="56" width="40" height="27" rx="4" fill="#fff7db" stroke="#ffc400" stroke-width="2.4"/><path d="M109 58 L128 72 L147 58" fill="none" stroke="#ff8a00" stroke-width="2.4"/></g>
-</svg></div>
 </div>
 <script>
 (function(){
@@ -626,43 +600,6 @@ ids.forEach(function(id){var el=document.getElementById(id);if(!el.value.trim())
 if(!ok){var first=ids.map(function(id){return document.getElementById(id);}).filter(function(el){return !el.value.trim();})[0];first.focus();first.scrollIntoView({behavior:'smooth',block:'center'});}
 return ok;
 }
-function birdSound(){
-try{
-var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-var ctx=new AC(),t=ctx.currentTime;
-var dur=1.5,buf=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate),d=buf.getChannelData(0);
-for(var i=0;i<d.length;i++){d[i]=(Math.random()*2-1)*(1-i/d.length);}
-var noise=ctx.createBufferSource();noise.buffer=buf;
-var bp=ctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.1;
-bp.frequency.setValueAtTime(420,t);bp.frequency.exponentialRampToValueAtTime(2600,t+0.55);bp.frequency.exponentialRampToValueAtTime(700,t+1.35);
-var ng=ctx.createGain();ng.gain.setValueAtTime(0.0001,t);ng.gain.exponentialRampToValueAtTime(0.5,t+0.28);ng.gain.exponentialRampToValueAtTime(0.0001,t+1.45);
-noise.connect(bp);bp.connect(ng);ng.connect(ctx.destination);noise.start(t);noise.stop(t+dur);
-[[0.18,2350,3150],[0.42,2650,3550],[0.68,2250,3050],[0.95,2850,3750]].forEach(function(c){
-var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';
-o.frequency.setValueAtTime(c[1],t+c[0]);o.frequency.exponentialRampToValueAtTime(c[2],t+c[0]+0.11);o.frequency.exponentialRampToValueAtTime(c[1]*0.92,t+c[0]+0.2);
-g.gain.setValueAtTime(0.0001,t+c[0]);g.gain.exponentialRampToValueAtTime(0.16,t+c[0]+0.04);g.gain.exponentialRampToValueAtTime(0.0001,t+c[0]+0.22);
-o.connect(g);g.connect(ctx.destination);o.start(t+c[0]);o.stop(t+c[0]+0.25);});
-var ch=ctx.createOscillator(),cg=ctx.createGain();ch.type='triangle';ch.frequency.setValueAtTime(1318,t+0.05);ch.frequency.exponentialRampToValueAtTime(1975,t+0.4);
-cg.gain.setValueAtTime(0.0001,t+0.05);cg.gain.exponentialRampToValueAtTime(0.1,t+0.12);cg.gain.exponentialRampToValueAtTime(0.0001,t+0.7);
-ch.connect(cg);cg.connect(ctx.destination);ch.start(t+0.05);ch.stop(t+0.75);
-}catch(e){}
-}
-function flyBird(btn){
-var bird=document.getElementById('birdFly'),r=btn.getBoundingClientRect();
-bird.style.setProperty('--bx',(r.left+r.width/2-70)+'px');
-bird.style.setProperty('--by',(r.top-40)+'px');
-bird.classList.remove('flying');void bird.offsetWidth;bird.classList.add('flying');
-birdSound();
-var icons=['🪶','✨','🪶','💛','✨','🪶'];
-for(var i=0;i<14;i++){(function(n){setTimeout(function(){
-var f=document.createElement('span');f.className='feather';f.textContent=icons[n%icons.length];
-var br=bird.getBoundingClientRect();
-f.style.left=(br.left+30+Math.random()*70)+'px';f.style.top=(br.top+26+Math.random()*34)+'px';
-f.style.setProperty('--fx',(Math.random()*90-45)+'px');f.style.fontSize=(15+Math.random()*13)+'px';
-document.body.appendChild(f);setTimeout(function(){f.remove();},1800);
-},120+n*115);})(i);}
-setTimeout(function(){bird.classList.remove('flying');},2250);
-}
 if(form){form.addEventListener('submit',function(ev){
 ev.preventDefault();if(!bkValid())return;
 var btn=document.getElementById('bookingSend'),note=document.getElementById('bookingSuccess');
@@ -671,9 +608,8 @@ btn.disabled=true;btn.style.opacity='.75';
 note.innerHTML='⏳ <b>মেইল পাঠানো হচ্ছে…</b> / <b>Sending…</b>';note.classList.add('show');
 fetch('https://formsubmit.co/ajax/info@mirainternational.opik.net',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:bkVal('bkName'),mobile:bkVal('bkPhone'),'service area':bkVal('bkArea'),address:bkVal('bkPlace'),service:bkVal('bkService'),details:bkVal('bkMsg')||'-',message:bkText(),_subject:subject,_template:'table',_captcha:'false'})})
 .then(function(r){if(!r.ok)throw new Error('send failed');return r.json();})
-.then(function(){flyBird(btn);note.innerHTML='🕊️ <b>মেইল পৌঁছে গেছে!</b> আমরা দ্রুত যোগাযোগ করব।<br><b>Email sent!</b> We will contact you fast.';form.reset();})
-.catch(function(){flyBird(btn);note.innerHTML='🕊️ <b>পাখি উড়ে গেল!</b> আপনার মেইল অ্যাপ খুলছে — সেখানে <b>Send</b> চাপলেই মেইল পৌঁছাবে।<br><b>The bird has flown!</b> Press <b>Send</b> in your mail app.';
-setTimeout(function(){window.location.href='mailto:info@mirainternational.opik.net?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(bkText());},1650);})
+.then(function(){note.innerHTML='<b>ধন্যবাদ!</b> আপনার বুকিং পৌঁছে গেছে। আমরা দ্রুত যোগাযোগ করব।<br><b>Thank you!</b> Your booking has been received. We will contact you soon.';form.reset();})
+.catch(function(){note.innerHTML='<b>দুঃখিত!</b> এই মুহূর্তে পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন অথবা WhatsApp করুন।<br><b>Sorry!</b> Please try again or contact us on WhatsApp.';})
 .finally(function(){btn.disabled=false;btn.style.opacity='';});
 });}
 var wa=document.getElementById('bookingWa');
@@ -689,7 +625,7 @@ wa.href='https://wa.me/8801888522515?text='+encodeURIComponent('Assalamu alaikum
 
 <section id="globe-map">
 <style>
-#globe-map{position:relative;text-align:center;padding:64px 20px 58px;color:#fff;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 38%,#123c73 0%,#0b1f3a 52%,#050f22 100%)}
+#globe-map{max-width:none;width:100%;margin:0;position:relative;text-align:center;padding:72px 20px 66px;color:#fff;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 38%,#123c73 0%,#0b1f3a 52%,#050f22 100%)}
 #globe-map:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.85) 1px,transparent 1.7px),radial-gradient(rgba(160,205,255,.7) 1px,transparent 1.6px);background-size:110px 110px,170px 170px;background-position:0 0,55px 80px;opacity:.35;animation:starDrift 26s linear infinite;pointer-events:none}
 @keyframes starDrift{to{background-position:110px 220px,225px 420px}}
 #globe-map>*{position:relative;z-index:1}
@@ -712,7 +648,7 @@ body.en #globe-map .globe-hint[lang=en]{display:inline-flex}
 .earth{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#0a3d7a;box-shadow:0 34px 80px rgba(0,0,0,.62),0 0 0 2px rgba(140,205,255,.55),0 0 74px rgba(56,150,255,.62),inset -34px -26px 64px rgba(0,0,10,.72),inset 20px 16px 44px rgba(190,230,255,.34)}
 .earth-surface{position:absolute;inset:0;border-radius:50%;background-color:#1160b8;background-image:url("https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-blue-marble.jpg");background-size:auto 100%;background-repeat:repeat-x;background-position:0 50%;animation:earthRotate 30s linear infinite;filter:saturate(1.18) contrast(1.05)}
 @keyframes earthRotate{to{background-position:calc(var(--earth) * -2) 50%}}
-.earth-clouds{position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(ellipse 42% 13% at 30% 30%,rgba(255,255,255,.78),transparent 70%),radial-gradient(ellipse 52% 15% at 68% 52%,rgba(255,255,255,.62),transparent 72%),radial-gradient(ellipse 38% 11% at 42% 74%,rgba(255,255,255,.55),transparent 70%),radial-gradient(ellipse 30% 9% at 80% 24%,rgba(255,255,255,.5),transparent 70%);filter:blur(5px);animation:cloudDrift 17s ease-in-out infinite alternate}
+.earth-clouds{position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(ellipse 42% 13% at 30% 30%,rgba(255,255,255,.78),transparent 70%),radial-gradient(ellipse 52% 15% at 68% 52%,rgba(255,255,255,.62),transparent 72%),radial-gradient(ellipse 38% 11% at 42% 74%,rgba(255,255,255,.55),transparent 70%),radial-gradient(ellipse 30% 9% at 80% 24%,rgba(255,255,255,.5),transparent 70%);animation:cloudDrift 17s ease-in-out infinite alternate}
 @keyframes cloudDrift{to{transform:translateX(4.5%) translateY(-1.5%)}}
 .earth-shade{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 27%,rgba(255,255,255,.42),transparent 42%),linear-gradient(102deg,transparent 46%,rgba(2,8,28,.18) 68%,rgba(1,4,18,.66) 100%);box-shadow:inset -30px -22px 58px rgba(0,0,12,.68),inset 16px 14px 38px rgba(200,235,255,.30)}
 .earth-pin{position:absolute;width:15px;height:15px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#ffd34d,#ff8a00);border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.5);z-index:3}
@@ -726,7 +662,7 @@ body.en #globe-map .globe-hint[lang=en]{display:inline-flex}
 .earth-wrap.zooming .earth-ring{animation:ringBurst .85s ease-out}
 @keyframes ringBurst{0%{opacity:1;transform:scale(.92)}100%{opacity:0;transform:scale(1.42)}}
 .globe-sub{color:#cfe6ff;font-size:17px;font-weight:700;margin-top:16px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
-#mapPanel{display:none;max-width:920px;margin:30px auto 0;background:#fff;color:#0b1f3a;border-radius:22px;padding:28px;text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+#mapPanel{display:none;max-width:920px;margin:34px auto 0;background:linear-gradient(155deg,#0d2c56,#071a33 72%);color:#fff;border:1.5px solid rgba(255,196,0,.5);border-radius:24px;padding:30px;text-align:left;box-shadow:0 34px 80px rgba(0,0,0,.55),0 0 36px rgba(56,182,255,.18)} #mapPanel a{color:#ffd34d} #mapPanel iframe{box-shadow:0 18px 44px rgba(0,0,0,.45)}
 #mapPanel.open{display:block;animation:panelIn .75s cubic-bezier(.22,1,.36,1) both}
 @keyframes panelIn{0%{opacity:0;transform:translateY(46px) scale(.94)}60%{opacity:1;transform:translateY(-6px) scale(1.008)}100%{opacity:1;transform:none}}
 #mapPanel h3{margin:16px 0 6px;font-size:20px}
@@ -735,6 +671,7 @@ body.en #globe-map .globe-hint[lang=en]{display:inline-flex}
 .mapbtn:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(255,157,0,.5)}
 @media(max-width:560px){#mapPanel{padding:20px}.earth-wrap{margin-top:30px}}
 </style>
+<svg class="vector-circuit" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 H280 L360 230 H840 L920 150 H1200"/><path class="gold" d="M0 500 H300 L380 420 H820 L900 500 H1200"/><circle cx="280" cy="150" r="5"/><circle cx="840" cy="230" r="5"/><circle cx="380" cy="420" r="5"/></svg>
 <h2 class="globe-title" lang="bn">আমাদের ঠিকানা — ম্যাপে দেখুন</h2><h2 class="globe-title" lang="en">Our Address — View on Map</h2>
 <p class="globe-hint" lang="bn"><span class="tap">👆</span> পৃথিবীতে ক্লিক করুন — ম্যাপ খুলবে</p>
 <p class="globe-hint" lang="en"><span class="tap">👆</span> Click the Earth — open the map</p>
@@ -863,6 +800,26 @@ if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.card').forEac
   })},{threshold:.5});
   nums.forEach(function(n){io.observe(n)});
  }
+})();
+</script>
+<style id="vector-motion-all">
+.section-vector{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55}
+.section-vector path{fill:none;stroke:rgba(18,60,115,.16);stroke-width:1.6;stroke-dasharray:7 10;animation:circuitFlow 4.5s linear infinite}
+.section-vector .gold{stroke:rgba(217,142,0,.30)}
+.section-vector circle{fill:rgba(217,142,0,.55);animation:nodePulse 3s ease-in-out infinite}
+.corp-hero .section-vector path,.cta-band .section-vector path,footer .section-vector path,#contact .section-vector path,#globe-map .section-vector path{stroke:rgba(96,200,255,.28)}
+.corp-hero .section-vector .gold,.cta-band .section-vector .gold,footer .section-vector .gold{stroke:rgba(255,196,0,.42)}
+.has-vector{position:relative;isolation:isolate}
+.has-vector>*:not(.section-vector):not(.vector-circuit){position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.section-vector path,.section-vector circle{animation:none}}
+</style>
+<script>
+(function(){
+var svg='<svg class="section-vector" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 H260 L340 170 H820 L900 90 H1200"/><path class="gold" d="M0 510 H240 L320 430 H860 L940 510 H1200"/><path d="M90 600 V380 L170 300 V0"/><path class="gold" d="M1110 600 V360 L1030 280 V0"/><circle cx="260" cy="90" r="4.5"/><circle cx="820" cy="170" r="4.5"/><circle cx="320" cy="430" r="4.5"/><circle cx="1030" cy="280" r="4.5"/></svg>';
+document.querySelectorAll('.corp-hero,section,.cta-band,footer').forEach(function(el){
+ if(el.querySelector(':scope > .section-vector,:scope > .vector-circuit'))return;
+ el.classList.add('has-vector');el.insertAdjacentHTML('afterbegin',svg);
+});
 })();
 </script>
 </body></html>
