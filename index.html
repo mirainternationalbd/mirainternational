@@ -586,6 +586,11 @@ section[id]{scroll-margin-top:120px}
 </select></div>
 <div class="field"><label for="bkPlace">🏠 <span lang="bn">বিস্তারিত ঠিকানা</span><span lang="en">Detailed Address</span> *</label>
 <input id="bkPlace" name="place" type="text" required placeholder="বাসা / রোড / এলাকা — যেমন: Road 5, Sector 10 / House, road, area"></div>
+<div class="field"><label for="bkDistrict">🗺️ <span lang="bn">জেলা</span><span lang="en">District</span> *</label><input id="bkDistrict" required placeholder="জেলা / District"></div>
+<div class="field"><label for="bkThana">📍 <span lang="bn">উপজেলা / থানা</span><span lang="en">Upazila / Thana</span> *</label><input id="bkThana" required placeholder="উপজেলা / থানা"></div>
+<div class="field"><label for="bkPhase">🔌 <span lang="bn">কাজের ধরন</span><span lang="en">Work Type</span> *</label><select id="bkPhase" required><option value="">— বেছে নিন / Select —</option><option>Single Phase / সিঙ্গেল-ফেজ (বাসা)</option><option>Three Phase / থ্রি-ফেজ (ইন্ডাস্ট্রিয়াল)</option><option>CCTV / Networking</option><option>Not Sure / নিশ্চিত নই</option></select></div>
+<div class="field"><label for="bkTime">🕐 <span lang="bn">পছন্দের সময়</span><span lang="en">Preferred Time</span></label><input id="bkTime" type="datetime-local"></div>
+<div class="field full"><label for="bkPhoto">📷 <span lang="bn">সমস্যার ছবি/ভিডিও</span><span lang="en">Photo/Video of Problem</span></label><input id="bkPhoto" placeholder="ছবি আছে কিনা লিখুন — বুকিংয়ের পর WhatsApp-এ ছবি/ছোট ভিডিও পাঠান / Send photo on WhatsApp after booking"></div>
 <div class="field full"><label for="bkService">⚡ <span lang="bn">কোন সার্ভিস লাগবে?</span><span lang="en">Which service do you need?</span> *</label>
 <select id="bkService" name="service" required>
 <option value="">— সার্ভিস বেছে নিন / Choose a service —</option>
@@ -621,10 +626,10 @@ els.forEach(function(e){io.observe(e);});
 var form=document.getElementById('bookingForm');
 function bkVal(id){return document.getElementById(id).value.trim();}
 function bkText(){
-return 'নাম / Name: '+bkVal('bkName')+'\nমোবাইল / Phone: '+bkVal('bkPhone')+'\nসার্ভিস এলাকা / Service Area: '+bkVal('bkArea')+'\nবিস্তারিত ঠিকানা / Address: '+bkVal('bkPlace')+'\nসার্ভিস / Service: '+bkVal('bkService')+'\nকাজের বিবরণ / Details: '+(bkVal('bkMsg')||'-')+'\n\n— Mira International website (mirainternational.opik.net) থেকে পাঠানো';
+return 'নাম / Name: '+bkVal('bkName')+'\nমোবাইল / Phone: '+bkVal('bkPhone')+'\nজেলা / District: '+bkVal('bkDistrict')+'\nউপজেলা-থানা / Upazila-Thana: '+bkVal('bkThana')+'\nকাজের ধরন / Work Type: '+bkVal('bkPhase')+'\nপছন্দের সময় / Preferred Time: '+(bkVal('bkTime')||'-')+'\nছবি/ভিডিও নোট / Photo Note: '+(bkVal('bkPhoto')||'-')+'\nসার্ভিস এলাকা / Service Area: '+bkVal('bkArea')+'\nবিস্তারিত ঠিকানা / Address: '+bkVal('bkPlace')+'\nসার্ভিস / Service: '+bkVal('bkService')+'\nকাজের বিবরণ / Details: '+(bkVal('bkMsg')||'-')+'\n\n— Mira International website (mirainternational.opik.net) থেকে পাঠানো';
 }
 function bkValid(){
-var ids=['bkName','bkPhone','bkArea','bkPlace','bkService'],ok=true;
+var ids=['bkName','bkPhone','bkDistrict','bkThana','bkPhase','bkArea','bkPlace','bkService'],ok=true;
 ids.forEach(function(id){var el=document.getElementById(id);if(!el.value.trim()){ok=false;el.style.borderColor='#ff5a5a';el.addEventListener('input',function(){el.style.borderColor='';},{once:true});}});
 if(!ok){var first=ids.map(function(id){return document.getElementById(id);}).filter(function(el){return !el.value.trim();})[0];first.focus();first.scrollIntoView({behavior:'smooth',block:'center'});}
 return ok;
@@ -635,7 +640,7 @@ var btn=document.getElementById('bookingSend'),note=document.getElementById('boo
 var subject='Mira International — সার্ভিস বুকিং: '+bkVal('bkService')+' ('+bkVal('bkArea')+')';
 btn.disabled=true;btn.style.opacity='.75';
 note.innerHTML='⏳ <b>মেইল পাঠানো হচ্ছে…</b> / <b>Sending…</b>';note.classList.add('show');
-fetch('https://formsubmit.co/ajax/info@mirainternational.opik.net',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:bkVal('bkName'),mobile:bkVal('bkPhone'),'service area':bkVal('bkArea'),address:bkVal('bkPlace'),service:bkVal('bkService'),details:bkVal('bkMsg')||'-',message:bkText(),_subject:subject,_template:'table',_captcha:'false'})})
+fetch('https://formsubmit.co/ajax/info@mirainternational.opik.net',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:bkVal('bkName'),mobile:bkVal('bkPhone'),'service area':bkVal('bkArea'),address:bkVal('bkPlace'),district:bkVal('bkDistrict'),upazila_thana:bkVal('bkThana'),work_type:bkVal('bkPhase'),preferred_time:bkVal('bkTime')||'-',photo_note:bkVal('bkPhoto')||'-',service:bkVal('bkService'),details:bkVal('bkMsg')||'-',message:bkText(),_subject:subject,_template:'table',_captcha:'false'})})
 .then(function(r){if(!r.ok)throw new Error('send failed');return r.json();})
 .then(function(){note.innerHTML='<b>ধন্যবাদ!</b> আপনার বুকিং পৌঁছে গেছে। আমরা দ্রুত যোগাযোগ করব।<br><b>Thank you!</b> Your booking has been received. We will contact you soon.';form.reset();})
 .catch(function(){note.innerHTML='<b>দুঃখিত!</b> এই মুহূর্তে পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন অথবা WhatsApp করুন।<br><b>Sorry!</b> Please try again or contact us on WhatsApp.';})
@@ -652,6 +657,46 @@ wa.href='https://wa.me/8801888522515?text='+encodeURIComponent('Assalamu alaikum
 </section>
 
 
+
+<section id="rate-chart"><style>
+#rate-chart,#join-technician,#trust{max-width:1100px;margin:auto;padding:56px 20px}
+.rate-grid,.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.rate-card,.trust-card{background:linear-gradient(145deg,#0b2a52,#071831);color:#fff;border:1px solid rgba(255,211,77,.45);border-radius:20px;padding:24px;box-shadow:0 18px 44px rgba(0,0,0,.25)}
+.rate-card a,.trust-card a{color:#ffd34d;font-weight:900}
+.join-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:linear-gradient(145deg,#0b2a52,#071831);padding:26px;border-radius:22px;color:#fff}
+.join-form label{font-weight:800;color:#ffd34d}.join-form input,.join-form select{width:100%;box-sizing:border-box;margin-top:7px;padding:14px;border-radius:14px;border:1px solid #4a7db5;background:#04122a;color:#fff}
+.join-form .full{grid-column:1/-1}@media(max-width:700px){.join-form{grid-template-columns:1fr}}
+</style>
+<h2 lang="bn">স্বচ্ছ রেট চার্ট</h2><h2 lang="en">Transparent Rate Chart</h2>
+<p lang="bn">কাজ অনুযায়ী ভিজিট চার্জ নিশ্চিত করতে কল করুন — আগে হিসাব জেনে তারপর কাজ শুরু।</p><p lang="en">Call to confirm the visit charge for your job — know the estimate before work begins.</p>
+<div class="rate-grid">
+<div class="rate-card"><h3>Single Phase / সিঙ্গেল-ফেজ</h3><p>বাসা-বাড়ির ভিজিট ও সাধারণ সার্ভিস</p><a href="tel:+8801888522515">রেট জানতে কল করুন: 01888-522515</a></div>
+<div class="rate-card"><h3>Three Phase / থ্রি-ফেজ</h3><p>ইন্ডাস্ট্রিয়াল ও কমার্শিয়াল কাজের ভিজিট</p><a href="tel:+8801888522515">রেট জানতে কল করুন: 01888-522515</a></div>
+<div class="rate-card"><h3>CCTV & Networking</h3><p>ক্যামেরা, LAN, Wi-Fi সেটআপ</p><a href="https://wa.me/8801888522515">WhatsApp-এ রেট জানুন</a></div>
+</div></section>
+<section id="trust"><h2 lang="bn">বিশ্বাস ও হটলাইন</h2><h2 lang="en">Trust & Hotline</h2>
+<div class="trust-grid">
+<div class="trust-card"><h3>Mira International</h3><p>CEO & Owner: Sanjoy Kumer<br>Road 17/A, Sector-12, Uttara, Dhaka</p></div>
+<div class="trust-card"><h3>Hotline / হটলাইন</h3><p><a href="tel:+8801888522515">01888-522515</a></p><p><a href="https://wa.me/8801888522515">WhatsApp করুন</a></p></div>
+<div class="trust-card"><h3>Verified Service</h3><p lang="bn">কাজের আগে হিসাব, কাজের পর সাপোর্ট। সম্পন্ন কাজের ছবি WhatsApp-এ চাইতে পারেন।</p><p lang="en">Estimate before work, support after work.</p></div>
+</div></section>
+<section id="join-technician"><h2 lang="bn">Join as Technician — ইলেকট্রিশিয়ান হিসেবে যুক্ত হোন</h2><h2 lang="en">Join as Technician</h2>
+<p lang="bn">সারা দেশের ইলেকট্রিশিয়ান আবেদন করুন। NID ও লাইসেন্সের কাগজ আবেদনের পর WhatsApp-এ পাঠাবেন।</p><p lang="en">Electricians nationwide may apply. Send NID and licence documents on WhatsApp after applying.</p>
+<form class="join-form" id="joinForm">
+<div><label>নাম / Name *<input id="jtName" required></label></div>
+<div><label>মোবাইল / Mobile *<input id="jtPhone" type="tel" required></label></div>
+<div><label>জেলা / District *<input id="jtDistrict" required></label></div>
+<div><label>থানা / Thana *<input id="jtThana" required></label></div>
+<div><label>লাইসেন্স ক্যাটাগরি / Licence Category *<select id="jtCat" required><option value="">Select</option><option>A</option><option>B</option><option>C</option><option>B & C</option><option>None / নেই</option></select></label></div>
+<div><label>লাইসেন্স নম্বর / Licence Number<input id="jtLic"></label></div>
+<label class="full"><input type="checkbox" id="jtTerms" required style="width:auto"> আমি কমিশন ও নিরাপত্তার শর্তাবলি মেনে নিচ্ছি / I accept commission and safety terms *</label>
+<div class="full" id="joinSuccess" role="status"></div>
+<button class="send-btn full" type="submit">আবেদন পাঠান / Apply</button>
+</form>
+<script>
+document.getElementById('joinForm').addEventListener('submit',function(e){e.preventDefault();var v=function(id){return document.getElementById(id).value.trim()};var msg='Technician Join Application\nName: '+v('jtName')+'\nMobile: '+v('jtPhone')+'\nDistrict: '+v('jtDistrict')+'\nThana: '+v('jtThana')+'\nLicence: '+v('jtCat')+' '+v('jtLic');var n=document.getElementById('joinSuccess');n.textContent='পাঠানো হচ্ছে… / Sending…';
+fetch('https://formsubmit.co/ajax/info@mirainternational.opik.net',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:v('jtName'),mobile:v('jtPhone'),district:v('jtDistrict'),thana:v('jtThana'),licence_category:v('jtCat'),licence_number:v('jtLic'),message:msg,_subject:'Mira International — Join as Technician: '+v('jtName'),_template:'table',_captcha:'false'})}).then(function(r){if(!r.ok)throw 0;n.innerHTML='ধন্যবাদ! আবেদন পৌঁছেছে। NID ও লাইসেন্স WhatsApp-এ পাঠান: 01888-522515';e.target.reset();}).catch(function(){n.innerHTML='পাঠানো যায়নি — WhatsApp করুন 01888-522515';});});
+</script></section>
 <section id="globe-map">
 <style>
 #globe-map{max-width:100vw;width:100vw;margin:0;margin-left:calc(50% - 50vw);position:relative;text-align:center;padding:64px 0 60px!important;padding-left:0!important;padding-right:0!important;color:#fff;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 30%,#123c73 0%,#0b1f3a 52%,#050f22 100%)}
