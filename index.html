@@ -647,7 +647,7 @@ wa.href='https://wa.me/8801888522515?text='+encodeURIComponent('Assalamu alaikum
 
 <section id="globe-map">
 <style>
-#globe-map{max-width:none;width:100%;margin:0;position:relative;text-align:center;padding:64px 18px 60px;color:#fff;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 30%,#123c73 0%,#0b1f3a 52%,#050f22 100%)}
+#globe-map{max-width:100vw;width:100vw;margin:0;margin-left:calc(50% - 50vw);position:relative;text-align:center;padding:64px 0 60px!important;padding-left:0!important;padding-right:0!important;color:#fff;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 30%,#123c73 0%,#0b1f3a 52%,#050f22 100%)}
 #globe-map:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.85) 1px,transparent 1.7px),radial-gradient(rgba(160,205,255,.7) 1px,transparent 1.6px);background-size:110px 110px,170px 170px;background-position:0 0,55px 80px;opacity:.32;animation:starDrift 26s linear infinite;pointer-events:none}
 @keyframes starDrift{to{background-position:110px 220px,225px 420px}}
 #globe-map>*{position:relative;z-index:1}
@@ -655,24 +655,24 @@ wa.href='https://wa.me/8801888522515?text='+encodeURIComponent('Assalamu alaikum
 #globe-map [lang=en]{display:none}
 body.en #globe-map [lang=en]{display:block}
 body.en #globe-map [lang=bn]{display:none}
-.map-head{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.map-head{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:24px;padding-inline:18px}
 .earth-mini{--earth:92px;position:relative;flex:0 0 auto;width:var(--earth);height:var(--earth)}
 .earth-mini .earth{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#0a3d7a;box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 0 2px rgba(140,205,255,.55),0 0 42px rgba(56,150,255,.6),inset -16px -12px 32px rgba(0,0,10,.72)}
 .earth-mini .earth-surface{position:absolute;inset:0;border-radius:50%;background-color:#1160b8;background-image:url("https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-blue-marble.jpg");background-size:auto 100%;background-repeat:repeat-x;background-position:0 50%;animation:earthRotate 26s linear infinite;filter:saturate(1.18) contrast(1.05)}
 @keyframes earthRotate{to{background-position:calc(var(--earth) * -2) 50%}}
 .earth-mini .earth-orbit{position:absolute;inset:-9%;border-radius:50%;border:2px dashed rgba(255,196,0,.45);animation:spin 22s linear infinite;pointer-events:none}
 .globe-sub{color:#cfe6ff;font-size:17px;font-weight:700;margin:4px 0 0;text-shadow:0 2px 14px rgba(0,0,0,.6)}
-.live-map-frame{position:relative;max-width:1080px;margin:0 auto;padding:5px;border-radius:22px;background:linear-gradient(120deg,#38b6ff,#ffd34d,#ff8a00,#38b6ff);background-size:300% 300%;animation:frameFlow 7s ease infinite;box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 44px rgba(56,182,255,.35)}
+.live-map-frame{position:relative;width:100vw;max-width:100vw;margin:0;padding:5px 0;border-radius:0;background:linear-gradient(120deg,#38b6ff,#ffd34d,#ff8a00,#38b6ff);background-size:300% 300%;animation:frameFlow 7s ease infinite;box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 44px rgba(56,182,255,.35)}
 @keyframes frameFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.live-map-inner{position:relative;border-radius:18px;overflow:hidden;background:#0b1f3a;aspect-ratio:4/3;max-height:760px}
+.live-map-inner{position:relative;border-radius:0;overflow:hidden;background:#0b1f3a;height:520px}
 .live-map-inner iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .map-live-badge{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(5,15,34,.88);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,211,77,.65);pointer-events:none}
 .map-live-badge i{width:10px;height:10px;border-radius:50%;background:#22e07a;box-shadow:0 0 0 0 rgba(34,224,122,.7);animation:livePulse 1.8s ease-out infinite}
 @keyframes livePulse{70%{box-shadow:0 0 0 12px rgba(34,224,122,0)}100%{box-shadow:0 0 0 0 rgba(34,224,122,0)}}
-.map-actions{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.map-actions{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding-inline:18px}
 .mapbtn{display:inline-block;padding:13px 22px;border-radius:999px;background:linear-gradient(90deg,#ffd34d,#ff9d00);color:#0b1f3a;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(255,157,0,.35);transition:transform .25s,box-shadow .25s}
 .mapbtn:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(255,157,0,.5)}
-@media(max-width:640px){#globe-map{padding:48px 12px 46px}.live-map-inner{aspect-ratio:1/1}.earth-mini{--earth:72px}}
+@media(max-width:640px){#globe-map{padding:48px 0 46px!important;padding-left:0!important;padding-right:0!important}.live-map-inner{height:auto;aspect-ratio:1/1}.earth-mini{--earth:72px}}
 @media(prefers-reduced-motion:reduce){.live-map-frame,.earth-mini .earth-surface,.earth-mini .earth-orbit,.map-live-badge i{animation:none}}
 </style>
 <svg class="section-vector vector-circuit" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 H280 L360 230 H840 L920 150 H1200"/><path class="gold" d="M0 500 H300 L380 420 H820 L900 500 H1200"/><circle cx="280" cy="150" r="5"/><circle cx="840" cy="230" r="5"/><circle cx="380" cy="420" r="5"/></svg>
