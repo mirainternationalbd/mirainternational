@@ -681,21 +681,28 @@ wa.href='https://wa.me/8801888522515?text='+encodeURIComponent('Assalamu alaikum
 <div class="trust-card"><h3>Verified Service</h3><p lang="bn">কাজের আগে হিসাব, কাজের পর সাপোর্ট। সম্পন্ন কাজের ছবি WhatsApp-এ চাইতে পারেন।</p><p lang="en">Estimate before work, support after work.</p></div>
 </div></section>
 <section id="join-technician"><h2 lang="bn">Join as Technician — ইলেকট্রিশিয়ান হিসেবে যুক্ত হোন</h2><h2 lang="en">Join as Technician</h2>
-<p lang="bn">সারা দেশের ইলেকট্রিশিয়ান আবেদন করুন। NID ও লাইসেন্সের কাগজ আবেদনের পর WhatsApp-এ পাঠাবেন।</p><p lang="en">Electricians nationwide may apply. Send NID and licence documents on WhatsApp after applying.</p>
-<form class="join-form" id="joinForm">
-<div><label>নাম / Name *<input id="jtName" required></label></div>
-<div><label>মোবাইল / Mobile *<input id="jtPhone" type="tel" required></label></div>
-<div><label>জেলা / District *<input id="jtDistrict" required></label></div>
-<div><label>থানা / Thana *<input id="jtThana" required></label></div>
-<div><label>লাইসেন্স ক্যাটাগরি / Licence Category *<select id="jtCat" required><option value="">Select</option><option>A</option><option>B</option><option>C</option><option>B & C</option><option>None / নেই</option></select></label></div>
-<div><label>লাইসেন্স নম্বর / Licence Number<input id="jtLic"></label></div>
-<label class="full"><input type="checkbox" id="jtTerms" required style="width:auto"> আমি কমিশন ও নিরাপত্তার শর্তাবলি মেনে নিচ্ছি / I accept commission and safety terms *</label>
+<p lang="bn">সারা দেশের ইলেকট্রিশিয়ান আবেদন করুন। NID ও লাইসেন্সের PDF/ছবি ফর্মের সঙ্গেই আপলোড করুন।</p><p lang="en">Electricians nationwide may apply. Upload your NID and licence PDF/image with the form.</p>
+<form class="join-form" id="joinForm" action="https://formsubmit.co/info@mirainternational.opik.net" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="_subject" value="Mira International — Join as Technician Application">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://mirainternational.opik.net/?joined=1#join-technician">
+<div><label>নাম / Name *<input id="jtName" name="name" required></label></div>
+<div><label>মোবাইল / Mobile *<input id="jtPhone" name="mobile" type="tel" required></label></div>
+<div><label>জেলা / District *<input id="jtDistrict" name="district" required></label></div>
+<div><label>থানা / Thana *<input id="jtThana" name="thana" required></label></div>
+<div><label>লাইসেন্স ক্যাটাগরি / Licence Category *<select id="jtCat" name="licence_category" required><option value="">Select</option><option>A</option><option>B</option><option>C</option></select></label></div>
+<div><label>লাইসেন্স নম্বর / Licence Number<input id="jtLic" name="licence_number"></label></div>
+<div><label>NID PDF/ছবি আপলোড / Upload NID PDF or Image *<input id="jtNid" name="nid_pdf" type="file" accept=".pdf,application/pdf,image/*" required><small style="display:block;margin-top:6px;color:#cfe6ff">PDF, JPG, PNG — সর্বোচ্চ 5 MB / Max 5 MB</small></label></div>
+<div><label>লাইসেন্স PDF/ছবি আপলোড / Upload Licence PDF or Image *<input id="jtLicenceFile" name="licence_pdf" type="file" accept=".pdf,application/pdf,image/*" required><small style="display:block;margin-top:6px;color:#cfe6ff">PDF, JPG, PNG — সর্বোচ্চ 5 MB / Max 5 MB</small></label></div>
+<p class="full" style="margin:0;color:#cfe6ff">দুটি ফাইল মিলিয়ে সর্বোচ্চ 10 MB / Both files together: maximum 10 MB.</p>
+<label class="full"><input type="checkbox" id="jtTerms" name="terms_accepted" value="yes" required style="width:auto"> আমি কমিশন ও নিরাপত্তার শর্তাবলি মেনে নিচ্ছি / I accept commission and safety terms *</label>
 <div class="full" id="joinSuccess" role="status"></div>
 <button class="send-btn full" type="submit">আবেদন পাঠান / Apply</button>
 </form>
 <script>
-document.getElementById('joinForm').addEventListener('submit',function(e){e.preventDefault();var v=function(id){return document.getElementById(id).value.trim()};var msg='Technician Join Application\nName: '+v('jtName')+'\nMobile: '+v('jtPhone')+'\nDistrict: '+v('jtDistrict')+'\nThana: '+v('jtThana')+'\nLicence: '+v('jtCat')+' '+v('jtLic');var n=document.getElementById('joinSuccess');n.textContent='পাঠানো হচ্ছে… / Sending…';
-fetch('https://formsubmit.co/ajax/info@mirainternational.opik.net',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:v('jtName'),mobile:v('jtPhone'),district:v('jtDistrict'),thana:v('jtThana'),licence_category:v('jtCat'),licence_number:v('jtLic'),message:msg,_subject:'Mira International — Join as Technician: '+v('jtName'),_template:'table',_captcha:'false'})}).then(function(r){if(!r.ok)throw 0;n.innerHTML='ধন্যবাদ! আবেদন পৌঁছেছে। NID ও লাইসেন্স WhatsApp-এ পাঠান: 01888-522515';e.target.reset();}).catch(function(){n.innerHTML='পাঠানো যায়নি — WhatsApp করুন 01888-522515';});});
+(function(){var n=document.getElementById('joinSuccess');if(new URLSearchParams(location.search).get('joined')==='1'){n.innerHTML='ধন্যবাদ! আবেদন ও কাগজ পৌঁছেছে। / Thank you! Your application and documents have been received.';}
+document.getElementById('joinForm').addEventListener('submit',function(e){var files=[document.getElementById('jtNid').files[0],document.getElementById('jtLicenceFile').files[0]],total=0;for(var i=0;i<files.length;i++){var f=files[i];if(!f)continue;total+=f.size;if(f.size>5*1024*1024){e.preventDefault();n.innerHTML='একটি ফাইল 5 MB-এর বেশি। ছোট PDF/ছবি দিন। / A file is over 5 MB. Please use a smaller PDF/image.';return;}if(!(f.type==='application/pdf'||f.type.indexOf('image/')===0||/\.pdf$/i.test(f.name))){e.preventDefault();n.innerHTML='শুধু PDF বা ছবি আপলোড করুন। / Upload PDF or image only.';return;}}if(total>10*1024*1024){e.preventDefault();n.innerHTML='দুটি ফাইল মিলিয়ে 10 MB-এর বেশি। / Both files together exceed 10 MB.';return;}n.textContent='আবেদন ও কাগজ পাঠানো হচ্ছে… / Sending application and documents…';});})();
 </script></section>
 <section id="globe-map">
 <style>
