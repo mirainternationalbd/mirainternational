@@ -287,6 +287,51 @@ a.btn,.btn{position:relative;overflow:hidden;transition:transform .25s,box-shado
 a.btn:hover,.btn:hover{transform:translateY(-3px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style id="mobile-booking-pro">
+/* ===== Pro responsive: booking / contact / forms fit every screen ===== */
+html,body{overflow-x:clip;max-width:100%}
+#contact .contact-in{width:100%;box-sizing:border-box}
+#contact .contact-grid,#contact .contact-area,#contact .booking-wrap{width:100%;max-width:100%;box-sizing:border-box;min-width:0}
+#contact .booking-head h3{overflow-wrap:break-word}
+#contact .booking-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+#contact .booking-form>*{min-width:0}
+#contact .field{min-width:0}
+#contact .field input,#contact .field select,#contact .field textarea{min-width:0;max-width:100%}
+#contact .field select{padding-right:46px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#contact .field input[type="datetime-local"]{min-width:0}
+#contact .send-btn{width:100%;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:break-word}
+#contact .booking-alt a{max-width:100%;box-sizing:border-box;text-align:center;overflow-wrap:break-word}
+#rate-chart .rate-grid,#trust .trust-grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+#join-technician .join-form{grid-template-columns:repeat(2,minmax(0,1fr));box-sizing:border-box}
+#join-technician .join-form>*{min-width:0}
+#join-technician .join-form input,#join-technician .join-form select{min-width:0;max-width:100%}
+@media(max-width:760px){
+ #contact .contact-in{padding:52px 14px 58px}
+ #contact .contact-area{padding:24px 16px;border-radius:18px}
+ #contact .booking-head{margin-bottom:20px}
+ #contact .booking-head h3{font-size:clamp(23px,6.4vw,28px);line-height:1.32}
+ #contact .booking-head p{font-size:15px;line-height:1.65}
+ #contact .booking-form{grid-template-columns:minmax(0,1fr);gap:14px}
+ #contact .field label{font-size:15px}
+ #contact .field input,#contact .field select,#contact .field textarea{font-size:16px;padding:14px 15px;border-radius:14px}
+ #contact .field select{padding-right:44px}
+ #contact .send-btn{font-size:19px;padding:16px 18px}
+ #contact .booking-alt{flex-direction:column;align-items:stretch;gap:10px}
+ #contact .booking-alt a{width:100%;padding:13px 16px}
+ #contact .booking-note{font-size:14px}
+ #contact .contact-card{padding:26px 18px}
+ #contact .contact-actions{flex-direction:column;align-items:stretch}
+ #contact .contact-actions .btn{width:100%;box-sizing:border-box;text-align:center}
+ #join-technician .join-form{grid-template-columns:minmax(0,1fr);padding:20px 16px}
+ #rate-chart,#join-technician,#trust{padding-left:14px;padding-right:14px;box-sizing:border-box}
+}
+@media(max-width:380px){
+ #contact .contact-in{padding-left:10px;padding-right:10px}
+ #contact .contact-area{padding:20px 12px}
+ #contact .booking-head h3{font-size:22px}
+ #contact .send-btn{font-size:17px;padding:15px 12px}
+}
+</style>
 </head>
 <body><div id="progress"></div>
 <div class="topbar"><span>📍 Road 17/A, Sector-12, Uttara, Dhaka</span><span><span lang="bn">সপ্তাহে ৭ দিন সার্ভিস</span><span lang="en">Service 7 days a week</span> &nbsp;•&nbsp; <a href="tel:+8801888522515">📞 01888-522515</a></span></div>
@@ -506,8 +551,8 @@ section[id]{scroll-margin-top:120px}
 .booking-head{position:relative;text-align:center;margin-bottom:26px}
 .booking-head h3{font-size:clamp(26px,4vw,36px);margin:0 0 8px;color:#fff;font-weight:900}
 .booking-head p{margin:0 auto;max-width:720px}
-.booking-form{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.field{display:flex;flex-direction:column;gap:8px}
+.booking-form{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .field.full{grid-column:1/-1}
 .field label{font-weight:900;color:#ffd34d;font-size:16px;letter-spacing:.2px}
 .field input,.field select,.field textarea{width:100%;box-sizing:border-box;background:#04122a;border:1.5px solid rgba(140,200,255,.38);border-radius:16px;color:#fff;font:inherit;font-size:17px;padding:15px 17px;outline:none;transition:border-color .3s,box-shadow .3s,transform .3s,background .3s}
