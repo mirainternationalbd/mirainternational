@@ -31,6 +31,38 @@ section{max-width:1100px;margin:auto;padding:50px 20px}h2{font-size:30px;margin-
 .icon{font-size:34px}footer{background:#0b1f3a;color:#cfe0ff;padding:36px 20px;text-align:center}footer a{color:#ffc400;text-decoration:none;margin:0 8px}
 .float{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;padding:14px 20px;border-radius:30px;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3);z-index:20}
 [lang=en]{display:none}body.en [lang=en]{display:block}body.en [lang=bn]{display:none}body.en span[lang=en]{display:inline}body.en a[lang=en]{display:inline}</style>
+
+<style id="pro-vector-fix">
+body{overflow-x:hidden}section,.hero,footer{position:relative;overflow:hidden}
+.section-vector{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.6}
+.section-vector path{fill:none;stroke:rgba(96,200,255,.30);stroke-width:1.6;stroke-dasharray:7 10;animation:circuitFlow 4.5s linear infinite}
+.section-vector .gold{stroke:rgba(255,196,0,.42)}
+.section-vector circle{fill:rgba(255,196,0,.6)}
+@keyframes circuitFlow{to{stroke-dashoffset:-68}}
+.has-vector>*:not(.section-vector){position:relative;z-index:1}
+.contact-icon{width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.25),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 14px 30px rgba(0,0,0,.25);margin:0 auto 14px}
+.contact-icon svg{width:38px;height:38px;display:block}
+.card{transition:transform .35s,box-shadow .35s}.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(11,31,58,.18)}
+@media(max-width:600px){header,nav{flex-wrap:wrap}h1{font-size:clamp(26px,8vw,40px)}}
+@media(prefers-reduced-motion:reduce){.section-vector path{animation:none}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var svg='<svg class="section-vector" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 H260 L340 170 H820 L900 90 H1200"/><path class="gold" d="M0 510 H240 L320 430 H860 L940 510 H1200"/><circle cx="260" cy="90" r="4.5"/><circle cx="820" cy="170" r="4.5"/><circle cx="320" cy="430" r="4.5"/></svg>';
+document.querySelectorAll('section,.hero,footer').forEach(function(el){if(!el.querySelector(':scope > .section-vector')){el.classList.add('has-vector');el.insertAdjacentHTML('afterbegin',svg);}});
+});
+</script>
+
+<style id="motion-everywhere">
+.hero,header,footer{background-size:200% 200%;animation:bgFlow 14s ease-in-out infinite alternate}
+@keyframes bgFlow{to{background-position:90% 60%}}
+h1,h2{animation:riseIn .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card,.pillar,.contact-card,.quote-card{will-change:transform}
+a.btn,.btn{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+a.btn:hover,.btn:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <header><a class="logo" href="/">⚡ Mira <span>International</span></a>

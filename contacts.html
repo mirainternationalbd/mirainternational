@@ -31,6 +31,38 @@ section{max-width:1100px;margin:auto;padding:50px 20px}h2{font-size:30px;margin-
 .icon{font-size:34px}footer{background:#0b1f3a;color:#cfe0ff;padding:36px 20px;text-align:center}footer a{color:#ffc400;text-decoration:none;margin:0 8px}
 .float{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;padding:14px 20px;border-radius:30px;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3);z-index:20}
 [lang=en]{display:none}body.en [lang=en]{display:block}body.en [lang=bn]{display:none}body.en span[lang=en]{display:inline}body.en a[lang=en]{display:inline}</style>
+
+<style id="pro-vector-fix">
+body{overflow-x:hidden}section,.hero,footer{position:relative;overflow:hidden}
+.section-vector{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.6}
+.section-vector path{fill:none;stroke:rgba(96,200,255,.30);stroke-width:1.6;stroke-dasharray:7 10;animation:circuitFlow 4.5s linear infinite}
+.section-vector .gold{stroke:rgba(255,196,0,.42)}
+.section-vector circle{fill:rgba(255,196,0,.6)}
+@keyframes circuitFlow{to{stroke-dashoffset:-68}}
+.has-vector>*:not(.section-vector){position:relative;z-index:1}
+.contact-icon{width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.25),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 14px 30px rgba(0,0,0,.25);margin:0 auto 14px}
+.contact-icon svg{width:38px;height:38px;display:block}
+.card{transition:transform .35s,box-shadow .35s}.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(11,31,58,.18)}
+@media(max-width:600px){header,nav{flex-wrap:wrap}h1{font-size:clamp(26px,8vw,40px)}}
+@media(prefers-reduced-motion:reduce){.section-vector path{animation:none}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var svg='<svg class="section-vector" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 H260 L340 170 H820 L900 90 H1200"/><path class="gold" d="M0 510 H240 L320 430 H860 L940 510 H1200"/><circle cx="260" cy="90" r="4.5"/><circle cx="820" cy="170" r="4.5"/><circle cx="320" cy="430" r="4.5"/></svg>';
+document.querySelectorAll('section,.hero,footer').forEach(function(el){if(!el.querySelector(':scope > .section-vector')){el.classList.add('has-vector');el.insertAdjacentHTML('afterbegin',svg);}});
+});
+</script>
+
+<style id="motion-everywhere">
+.hero,header,footer{background-size:200% 200%;animation:bgFlow 14s ease-in-out infinite alternate}
+@keyframes bgFlow{to{background-position:90% 60%}}
+h1,h2{animation:riseIn .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card,.pillar,.contact-card,.quote-card{will-change:transform}
+a.btn,.btn{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+a.btn:hover,.btn:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <header><a class="logo" href="/">⚡ Mira <span>International</span></a>
@@ -44,13 +76,13 @@ section{max-width:1100px;margin:auto;padding:50px 20px}h2{font-size:30px;margin-
 <a class="btn wa" href="https://wa.me/8801888522515?text=Assalamu%20alaikum%2C%20amar%20electrical%20kaj%20lagbe" target="_blank" rel="noopener">💬 WhatsApp</a>
 </div>
 <section><div class="card">
-<h2 lang="bn">যোগাযোগ করুন</h2><h2 lang="en">Contact Mira International</h2>
+<h2 lang="bn">যোগাযোগ করুন</h2><div style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:18px 0"><span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" fill="#ffc400"/><circle cx="12" cy="10" r="3" fill="#0b1f3a"/></svg></span><span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="#ffd34d"/></svg></span><span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="#25d366"/><path d="M8.5 8.5c.5 3 4 6.5 7 7l1-2-3-1.2-1 .8a8 8 0 0 1-2.3-2.3l.8-1L9.8 7 8.5 8.5Z" fill="#fff"/></svg></span></div><h2 lang="en">Contact Mira International</h2>
 <p lang="bn">ইলেকট্রিক্যাল কাজের জন্য এখনই কল বা WhatsApp করুন — ইন্ডাস্ট্রিয়াল, কমার্শিয়াল ও হাউস ওয়্যারিংয়ের জন্য পেশাদার পরামর্শ পাবেন।</p>
 <p lang="en">Call or WhatsApp now for professional advice on industrial, commercial and house wiring work.</p>
 <p><strong>Mira International</strong></p>
-<p>📍 Road 17/A, Sector-12, Uttara, Dhaka, Bangladesh</p>
-<p>📞 <a href="tel:+8801888522515">01888-522515</a></p>
-<p>💬 <a href="https://wa.me/8801888522515?text=Assalamu%20alaikum%2C%20amar%20electrical%20kaj%20lagbe" target="_blank" rel="noopener">WhatsApp: 01888-522515</a></p>
+<p>Road 17/A, Sector-12, Uttara, Dhaka, Bangladesh</p>
+<p><a href="tel:+8801888522515">01888-522515</a></p>
+<p><a href="https://wa.me/8801888522515?text=Assalamu%20alaikum%2C%20amar%20electrical%20kaj%20lagbe" target="_blank" rel="noopener">WhatsApp: 01888-522515</a></p>
 <p lang="bn">সার্ভিস এলাকা: উত্তরা ও ঢাকার সব এলাকা, বাংলাদেশের সব জেলা। ভবিষ্যতে ভারতেও সার্ভিস সম্প্রসারণের পরিকল্পনা রয়েছে।</p>
 <p lang="en">Service area: Uttara and all of Dhaka, all districts of Bangladesh, and expanding to India — Indian electrician and electrical service for all Indian states.</p>
 <p><a href="/services.html">All Mira Services</a> · <a href="/about.html">About Mira International</a> · <a href="/">Home</a></p>
