@@ -591,8 +591,8 @@ section[id]{scroll-margin-top:120px}
 <a href="#" id="bookingWa" target="_blank" rel="noopener">💬 <span lang="bn">WhatsApp-এ পাঠান</span><span lang="en">Send on WhatsApp</span></a>
 <a href="tel:+8801888522515">📞 <span lang="bn">সরাসরি কল</span><span lang="en">Call Directly</span> — 01888-522515</a>
 </div>
-<p class="booking-note" lang="bn">বাটনে ক্লিক করলে আপনার মেইল অ্যাপ খুলবে, সেখানে Send চাপলেই মেইল আমাদের কাছে পৌঁছাবে।</p>
-<p class="booking-note" lang="en">Tapping the button opens your mail app; press Send there and the email reaches us.</p>
+<p class="booking-note" lang="bn">বাটনে ক্লিক করলেই মেইল সরাসরি আমাদের কাছে পৌঁছে যাবে।</p>
+<p class="booking-note" lang="en">One tap sends the email straight to us.</p>
 </form>
 </div>
 <div id="birdFly" aria-hidden="true"><svg viewBox="0 0 150 110" xmlns="http://www.w3.org/2000/svg">
@@ -665,14 +665,16 @@ setTimeout(function(){bird.classList.remove('flying');},2250);
 }
 if(form){form.addEventListener('submit',function(ev){
 ev.preventDefault();if(!bkValid())return;
-var btn=document.getElementById('bookingSend');
-flyBird(btn);
-var note=document.getElementById('bookingSuccess');
-note.innerHTML='🕊️ <b>পাখি উড়ে গেল!</b> আপনার মেইল অ্যাপ খুলছে — সেখানে <b>Send</b> চাপলেই মেইল আমাদের কাছে পৌঁছাবে।<br><b>The bird has flown!</b> Your mail app is opening — press <b>Send</b> there and the email reaches us.';
-note.classList.add('show');
+var btn=document.getElementById('bookingSend'),note=document.getElementById('bookingSuccess');
 var subject='Mira International — সার্ভিস বুকিং: '+bkVal('bkService')+' ('+bkVal('bkArea')+')';
-var href='mailto:info@mirainternational.opik.net?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(bkText());
-setTimeout(function(){window.location.href=href;},1650);
+btn.disabled=true;btn.style.opacity='.75';
+note.innerHTML='⏳ <b>মেইল পাঠানো হচ্ছে…</b> / <b>Sending…</b>';note.classList.add('show');
+fetch('https://formsubmit.co/ajax/info@mirainternational.opik.net',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:bkVal('bkName'),mobile:bkVal('bkPhone'),'service area':bkVal('bkArea'),address:bkVal('bkPlace'),service:bkVal('bkService'),details:bkVal('bkMsg')||'-',message:bkText(),_subject:subject,_template:'table',_captcha:'false'})})
+.then(function(r){if(!r.ok)throw new Error('send failed');return r.json();})
+.then(function(){flyBird(btn);note.innerHTML='🕊️ <b>মেইল পৌঁছে গেছে!</b> আমরা দ্রুত যোগাযোগ করব।<br><b>Email sent!</b> We will contact you fast.';form.reset();})
+.catch(function(){flyBird(btn);note.innerHTML='🕊️ <b>পাখি উড়ে গেল!</b> আপনার মেইল অ্যাপ খুলছে — সেখানে <b>Send</b> চাপলেই মেইল পৌঁছাবে।<br><b>The bird has flown!</b> Press <b>Send</b> in your mail app.';
+setTimeout(function(){window.location.href='mailto:info@mirainternational.opik.net?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(bkText());},1650);})
+.finally(function(){btn.disabled=false;btn.style.opacity='';});
 });}
 var wa=document.getElementById('bookingWa');
 if(wa){wa.addEventListener('click',function(ev){
