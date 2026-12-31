@@ -1,4 +1,4 @@
-/* Mira International — ultra HQ static logo on clean white circular badge, no animation */
+/* Mira International — pro UI header: logo beside MIRA INTERNATIONAL (caps). Still until click/tap. Footer/favicon static. */
 (() => {
   const SRC = '/mira-logo-ultra-hq.png?v=ultra-static-2';
   if (document.querySelector('.mira-logo-static')) return;
@@ -9,14 +9,31 @@
   const style = document.createElement('style');
   style.textContent = `
     header{overflow:visible!important}
-    .mira-brand-lockup{display:inline-flex!important;align-items:center!important;gap:11px!important;text-decoration:none!important}
+    .mira-brand-lockup{position:relative!important;overflow:hidden!important;display:inline-flex!important;align-items:center!important;gap:12px!important;padding:7px 17px 7px 8px!important;border-radius:999px!important;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(0,212,255,.09) 45%,rgba(255,196,0,.12))!important;border:1px solid rgba(125,211,252,.50)!important;box-shadow:0 10px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.28)!important;text-decoration:none!important;animation:none!important;transition:none!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent}
+    .mira-brand-lockup span{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
     .mira-logo-static{--s:58px;width:var(--s)!important;height:var(--s)!important;min-width:var(--s)!important;flex:0 0 auto!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:#ffffff!important;background-color:#ffffff!important;border:2px solid #ffffff!important;padding:3px!important;box-sizing:border-box!important;overflow:hidden!important;box-shadow:0 4px 14px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.35)!important;animation:none!important;transition:none!important;transform:none!important}
+    .mira-brand-lockup .mira-logo-static{--s:54px;background:#ffffff!important}
     .mira-logo-static img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important;background:#ffffff!important;border-radius:50%!important;animation:none!important;transition:none!important;transform:none!important}
+    .mira-brand-text{display:flex!important;flex-direction:column!important;line-height:1.05!important}
+    .mira-brand-name{font-size:20px!important;font-weight:900!important;letter-spacing:.07em!important;color:#ffffff!important;text-transform:uppercase!important;white-space:nowrap!important}
+    .mira-brand-name .mira-gold{background:linear-gradient(90deg,#ffe082,#ffb300 55%,#ff8f00)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+    .mira-brand-tag{margin-top:4px!important;font-size:9.5px!important;font-weight:700!important;letter-spacing:.28em!important;color:#7dd3fc!important;text-transform:uppercase!important;white-space:nowrap!important}
+    .mira-bolt{position:absolute!important;right:10px!important;top:50%!important;transform:translateY(-50%) scale(.6)!important;font-size:22px!important;color:#ffd54f!important;opacity:0!important;pointer-events:none!important;text-shadow:0 0 14px rgba(255,213,79,.95)!important}
+    .mira-brand-lockup.mira-animating{animation:miraPulse 1.15s ease!important}
+    .mira-brand-lockup.mira-animating .mira-logo-static{animation:miraLogoPulse 1.15s ease!important}
+    .mira-brand-lockup.mira-animating .mira-bolt{animation:miraBolt 1.15s ease!important}
+    .mira-brand-lockup.mira-animating::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.60) 47%,rgba(0,212,255,.70) 52%,rgba(255,213,79,.55) 57%,transparent 68%);transform:translateX(-130%);animation:miraSweep 1.15s ease;pointer-events:none}
+    @keyframes miraPulse{0%{box-shadow:0 10px 28px rgba(0,0,0,.38)}35%{box-shadow:0 0 0 3px rgba(0,212,255,.55),0 0 34px rgba(0,212,255,.85),0 0 54px rgba(255,196,0,.55);transform:scale(1.035)}100%{box-shadow:0 10px 28px rgba(0,0,0,.38);transform:scale(1)}}
+    @keyframes miraLogoPulse{0%{transform:scale(1) rotate(0)}35%{transform:scale(1.14) rotate(-5deg)}65%{transform:scale(1.07) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+    @keyframes miraSweep{0%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+    @keyframes miraBolt{0%,100%{opacity:0;transform:translateY(-50%) scale(.6)}25%,60%{opacity:1;transform:translateY(-50%) scale(1.25) rotate(-8deg)}}
     .mira-footer-lockup{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px auto 16px;text-align:center}
     .mira-footer-lockup .mira-logo-static{--s:80px}
     .mira-footer-name{color:#fff;font-weight:800;font-size:20px;line-height:1.15}
     .mira-footer-tag{color:#bfe9ff;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-    @media(max-width:640px){.mira-logo-static{--s:50px}.mira-footer-lockup .mira-logo-static{--s:68px}}
+    @media(max-width:640px){.mira-brand-lockup{gap:9px!important;padding:5px 13px 5px 6px!important}.mira-brand-lockup .mira-logo-static{--s:46px}.mira-brand-name{font-size:15.5px!important;letter-spacing:.04em!important}.mira-brand-tag{font-size:8px!important;letter-spacing:.18em!important}.mira-footer-lockup .mira-logo-static{--s:68px}}
+    @media(max-width:380px){.mira-brand-name{font-size:14px!important}.mira-brand-tag{font-size:7px!important;letter-spacing:.13em!important}}
+    @media(prefers-reduced-motion:reduce){.mira-brand-lockup.mira-animating,.mira-brand-lockup.mira-animating .mira-logo-static,.mira-brand-lockup.mira-animating .mira-bolt,.mira-brand-lockup.mira-animating::after{animation:none!important}}
   `;
   document.head.appendChild(style);
   const makeLogo = () => {
@@ -31,9 +48,29 @@
   const apply = () => {
     const brand = [...document.querySelectorAll('header a,.brand,a')].find(a => /Mira\s*International/i.test(a.textContent || '') && a.getBoundingClientRect().top < 220);
     if (brand && !brand.querySelector('.mira-logo-static')) {
-      brand.classList.add('mira-brand-lockup'); brand.setAttribute('aria-label','Mira International — home');
-      [...brand.childNodes].forEach(n => { if (n.nodeType === 3) n.textContent = n.textContent.replace(/[\u26A1]/g,'').trim(); });
-      brand.prepend(makeLogo());
+      brand.classList.add('mira-brand-lockup');
+      brand.setAttribute('aria-label','MIRA INTERNATIONAL — home');
+      brand.setAttribute('title','MIRA INTERNATIONAL');
+      brand.innerHTML = '';
+      brand.appendChild(makeLogo());
+      const text = document.createElement('span'); text.className = 'mira-brand-text';
+      const name = document.createElement('span'); name.className = 'mira-brand-name';
+      name.appendChild(document.createTextNode('MIRA '));
+      const gold = document.createElement('span'); gold.className = 'mira-gold'; gold.textContent = 'INTERNATIONAL'; name.appendChild(gold);
+      const tag = document.createElement('span'); tag.className = 'mira-brand-tag'; tag.textContent = 'Power • Safety • Reliability';
+      text.appendChild(name); text.appendChild(tag); brand.appendChild(text);
+      const bolt = document.createElement('span'); bolt.className = 'mira-bolt'; bolt.setAttribute('aria-hidden','true'); bolt.textContent = '\u26A1'; brand.appendChild(bolt);
+      brand.addEventListener('click', e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        if (brand.classList.contains('mira-animating')) return;
+        brand.classList.add('mira-animating');
+        const dest = brand.href;
+        const here = location.pathname.replace(/index\.html$/,'');
+        const target = new URL(dest, location.href).pathname.replace(/index\.html$/,'');
+        setTimeout(() => brand.classList.remove('mira-animating'), 1200);
+        if (target !== here) setTimeout(() => { location.href = dest; }, 950);
+      });
     }
     const footer = document.querySelector('footer');
     if (footer && !footer.querySelector('.mira-footer-lockup')) {
