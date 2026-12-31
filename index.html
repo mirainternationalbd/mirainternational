@@ -170,7 +170,7 @@ section{max-width:1180px;padding:72px 20px}
 .cta-in h2:after{display:none}
 .cta-in p{color:#cfe0ff;margin-top:10px;font-size:17px}
 @media(max-width:900px){.hero-wrap{grid-template-columns:1fr;padding-top:58px}.about-grid{grid-template-columns:1fr}.grid,.why-grid{grid-template-columns:1fr 1fr}.stats-in{grid-template-columns:1fr 1fr}.stat{border-top:1px solid var(--line)}}
-@media(max-width:580px){.grid,.why-grid,.pillars{grid-template-columns:1fr}section{padding:52px 18px}.topbar{justify-content:center;text-align:center}.ceo-photo{width:220px;height:280px}}
+@media(max-width:580px){.director-photo img{height:460px}.director-body{padding:28px 24px 32px}.director-body h3{font-size:27px}}.director-card{position:relative}.director-card::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--miraA),transparent 0 70%,rgba(0,180,255,.10) 79%,rgba(0,194,255,.55) 86%,rgba(53,224,138,.45) 90%,rgba(255,255,255,.75) 93%,rgba(0,194,255,.12) 97%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:miraBorderSpin 7s linear infinite;pointer-events:none;opacity:.85;z-index:3}@media(max-width:580px){.grid,.why-grid,.pillars{grid-template-columns:1fr}section{padding:52px 18px}.topbar{justify-content:center;text-align:center}.ceo-photo{width:220px;height:280px}}
 </style>
 
 <style id="lighting-responsive">
@@ -430,8 +430,8 @@ html,body{overflow-x:clip;max-width:100%}
 .board-in h2{font-size:clamp(34px,5vw,52px);line-height:1.15;margin:10px auto 14px;color:#0b1f3a}
 .board-in h2:after{margin:14px auto 0;width:96px}
 .board-sub{color:#5a6b84;max-width:760px;margin:0 auto 44px;font-size:18px}
-.board-grid{display:flex;justify-content:center}
-.director-card{width:min(540px,100%);background:#fff;border-radius:22px;overflow:hidden;text-align:center;box-shadow:0 26px 60px rgba(11,31,58,.18);border:1px solid #e3ebf7;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
+.board-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:28px;align-items:stretch}
+.director-card{flex:1 1 420px;max-width:540px;width:min(540px,100%);background:#fff;border-radius:22px;overflow:hidden;text-align:center;box-shadow:0 26px 60px rgba(11,31,58,.18);border:1px solid #e3ebf7;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
 .director-card:hover{transform:translateY(-10px);box-shadow:0 38px 80px rgba(11,31,58,.26),0 14px 34px rgba(255,157,0,.20)}
 .director-photo{position:relative;overflow:hidden;background:#0b1f3a}
 .director-photo img{width:100%;height:540px;object-fit:cover;object-position:50% 56%;display:block;transition:transform .7s cubic-bezier(.22,1,.36,1)}
@@ -446,7 +446,7 @@ html,body{overflow-x:clip;max-width:100%}
 .director-quote:before{content:"“";display:block;font-size:44px;line-height:.6;color:#ffc400;font-style:normal;margin-bottom:12px}
 .director-contact{color:#0b1f3a;font-weight:800;margin:14px 0 20px}
 .director-contact a{color:#0b1f3a;text-decoration:none}
-@media(max-width:580px){.director-photo img{height:460px;object-position:50% 56%}.director-body{padding:28px 22px 32px}}
+@media(max-width:580px){.director-photo img{height:460px}.director-body{padding:28px 24px 32px}.director-body h3{font-size:27px}}.director-card{position:relative}.director-card::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--miraA),transparent 0 70%,rgba(0,180,255,.10) 79%,rgba(0,194,255,.55) 86%,rgba(53,224,138,.45) 90%,rgba(255,255,255,.75) 93%,rgba(0,194,255,.12) 97%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:miraBorderSpin 7s linear infinite;pointer-events:none;opacity:.85;z-index:3}@media(max-width:580px){.director-photo img{height:460px;object-position:50% 56%}.director-body{padding:28px 22px 32px}}
 </style>
 <div class="board-in">
 <div class="kicker">Leadership</div>
@@ -466,7 +466,7 @@ html,body{overflow-x:clip;max-width:100%}
 <a class="btn" href="tel:+8801888522515">📞 <span lang="bn">সিইওর সাথে কথা বলুন</span><span lang="en">Talk to the CEO</span></a>
 <a class="btn wa" href="https://wa.me/8801888522515?text=Assalamu%20alaikum%2C%20amar%20electrical%20kaj%20lagbe" target="_blank" rel="noopener">💬 WhatsApp</a>
 </div>
-</article>
+</article><article class="director-card"><div class="director-photo"><img src="5522AD90-C07B-4A01-93A0-191179FB70A7-photo-78D9E77A-0467-4A58-AD51-C09A955C27EF.jpg" alt="Dilip Roy — Director, Mira International" loading="lazy" width="540" height="460"><span class="director-badge">Director</span></div><div class="director-body"><h3>Dilip Roy</h3><div class="director-role"><span lang="bn">ডিরেক্টর</span><span lang="en">Director</span></div><div class="director-line"></div><p class="director-quote" lang="bn">মান, নিরাপত্তা ও গ্রাহকের আস্থা রক্ষায় Mira International-এর প্রতিটি কাজে দায়িত্বশীল নেতৃত্বই আমাদের অঙ্গীকার।</p><p class="director-quote" lang="en">Responsible leadership in every project — protecting quality, safety and customer trust at Mira International.</p></div></article>
 </div>
 </div>
 </section>
