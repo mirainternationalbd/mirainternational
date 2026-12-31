@@ -27,11 +27,11 @@
     @keyframes miraLogoPulse{0%{transform:scale(1) rotate(0)}35%{transform:scale(1.14) rotate(-5deg)}65%{transform:scale(1.07) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
     @keyframes miraSweep{0%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
     @keyframes miraBolt{0%,100%{opacity:0;transform:translateY(-50%) scale(.6)}25%,60%{opacity:1;transform:translateY(-50%) scale(1.25) rotate(-8deg)}}
-    .mira-footer-lockup{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px auto 16px;text-align:center}
+    .mira-quote-btn{display:inline-flex!important;align-items:center!important;gap:7px!important;margin-left:14px!important;padding:9px 16px!important;border-radius:999px!important;background:linear-gradient(135deg,#ffe082,#ffb300)!important;color:#07182b!important;font-weight:900!important;font-size:13.5px!important;letter-spacing:.03em!important;text-decoration:none!important;border:1px solid rgba(255,213,79,.95)!important;box-shadow:0 8px 20px rgba(255,179,0,.35),inset 0 1px 0 #fff!important;white-space:nowrap!important;animation:none!important}.mira-footer-lockup{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px auto 16px;text-align:center}
     .mira-footer-lockup .mira-logo-static{--s:80px}
     .mira-footer-name{color:#fff;font-weight:800;font-size:20px;line-height:1.15}
     .mira-footer-tag{color:#bfe9ff;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-    @media(max-width:640px){.mira-brand-lockup{gap:9px!important;padding:5px 13px 5px 6px!important}.mira-brand-lockup .mira-logo-static{--s:46px}.mira-brand-name{font-size:15.5px!important;letter-spacing:.04em!important}.mira-brand-tag{font-size:8px!important;letter-spacing:.18em!important}.mira-footer-lockup .mira-logo-static{--s:68px}}
+    @media(max-width:640px){.mira-quote-btn{padding:7px 11px!important;font-size:12px!important;margin-left:8px!important}.mira-brand-lockup{gap:9px!important;padding:5px 13px 5px 6px!important}.mira-brand-lockup .mira-logo-static{--s:46px}.mira-brand-name{font-size:15.5px!important;letter-spacing:.04em!important}.mira-brand-tag{font-size:8px!important;letter-spacing:.18em!important}.mira-footer-lockup .mira-logo-static{--s:68px}}
     @media(max-width:380px){.mira-brand-name{font-size:14px!important}.mira-brand-tag{font-size:7px!important;letter-spacing:.13em!important}}
     @media(prefers-reduced-motion:reduce){.mira-brand-lockup.mira-animating,.mira-brand-lockup.mira-animating .mira-logo-static,.mira-brand-lockup.mira-animating .mira-bolt,.mira-brand-lockup.mira-animating::after{animation:none!important}}
   `;
@@ -72,7 +72,16 @@
         if (target !== here) setTimeout(() => { location.href = dest; }, 950);
       });
     }
-    const footer = document.querySelector('footer');
+    if (!document.querySelector('.mira-quote-btn')) { const q = document.createElement('a'); q.className = 'mira-quote-btn'; q.href = 'mailto:info@mirainternational.opik.net?subject=' + encodeURIComponent('Quotation Request — MIRA INTERNATIONAL') + '&body=' + encodeURIComponent('Hello MIRA INTERNATIONAL,
+
+Please send me a quotation for:
+
+Name:
+Phone:
+Address:
+Service needed:
+
+Thank you.'); q.textContent = '\u2709 Get a Quotation'; q.setAttribute('aria-label','Email MIRA INTERNATIONAL for a quotation'); const top = document.querySelector('.topbar,.top-bar,.utility-bar'); const phone = top ? top.querySelector('a[href^="tel:"]') : null; if (phone && phone.parentNode) { phone.parentNode.insertBefore(q, phone); } else if (top) { (top.querySelector('.container') || top).appendChild(q); } else if (brand && brand.parentNode) { brand.parentNode.insertBefore(q, brand.nextSibling); } } const footer = document.querySelector('footer');
     if (footer && !footer.querySelector('.mira-footer-lockup')) {
       const lock = document.createElement('div'); lock.className = 'mira-footer-lockup'; lock.appendChild(makeLogo());
       const name = document.createElement('div'); name.className = 'mira-footer-name'; name.textContent = 'Mira International'; lock.appendChild(name);
