@@ -160,3 +160,9 @@ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{accep
 document.querySelectorAll('option').forEach(o=>{if(/^\s*(India|ভারত)\s*$/i.test(o.textContent||''))o.remove();});
 document.querySelectorAll('meta[name="keywords"],meta[name="description"]').forEach(m=>{let c=m.getAttribute('content')||'';c=c.replace(/,?\s*electrician India/gi,'').replace(/Verified Service/gi,'Mira International Service');m.setAttribute('content',c);});
 };if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(run,50));else setTimeout(run,50);})();
+
+/* Mira top bar/legal v16 polish */
+(()=>{const run=()=>{const s=document.createElement('style');s.textContent=`.mira-topbar{justify-content:flex-start!important}.mira-topbar .mira-nav{margin-left:auto!important}.mira-topbar .mira-actions{margin-left:14px!important}.mira-topbar>a img,.mira-topbar .mira-logo-static img{height:56px!important;max-width:210px!important}.mira-topbar .mira-wordmark{display:block!important;height:50px!important}@media(max-width:920px){.mira-topbar .mira-actions{margin-left:auto!important}.mira-topbar>a img,.mira-topbar .mira-logo-static img{height:48px!important;max-width:160px!important}}@media(max-width:480px){.mira-topbar>a img,.mira-topbar .mira-logo-static img{height:44px!important;max-width:128px!important}}`;document.head.appendChild(s);
+document.querySelectorAll('option').forEach(o=>{if(/India|ভারত/.test(o.textContent||''))o.remove();});
+const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{let t=n.nodeValue;const o=t;t=t.replace(/দীর্ঘ অভিজ্ঞতা/g,'যত্ন ও দায়িত্ব').replace(/\(A, B or C licence category\) \(A, B or C category\)/g,'(A, B or C licence category)');if(t!==o)n.nodeValue=t;});
+};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(run,60));else setTimeout(run,60);})();
