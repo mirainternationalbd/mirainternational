@@ -121,3 +121,28 @@ const s=document.createElement('style');s.id='mira-topbar-style';s.textContent=`
 @media(max-width:360px){.mira-topbar .mira-wordmark{width:92px!important}.mira-topbar .mira-call-btn{padding:0 10px!important;font-size:14.5px!important}}
 `;document.head.appendChild(s);
 };if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(run,0));else setTimeout(run,0);})();
+
+/* Mira corporate top bar v15 refinement */
+(()=>{const fix=()=>{const h=document.querySelector('header.mira-topbar');if(!h)return;h.querySelectorAll('nav').forEach(n=>{if(!n.classList.contains('mira-nav'))n.style.setProperty('display','none','important');});const s=document.createElement('style');s.id='mira-topbar-style-15';s.textContent=`
+.mira-topbar .mira-call-btn,.mira-topbar .mira-lang-btn{width:auto!important}
+.mira-topbar .mira-nav{overflow:visible!important}
+.mira-topbar>a{display:inline-flex!important;align-items:center!important;gap:10px!important;flex:0 1 auto!important;min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;text-decoration:none!important}
+.mira-topbar>a img{height:52px!important;width:auto!important;max-width:190px!important;object-fit:contain!important}
+.mira-topbar .mira-logo-static{--s:52px!important;width:auto!important;height:52px!important}
+.mira-topbar .mira-logo-static img{height:52px!important;width:auto!important;max-width:120px!important}
+.mira-topbar .mira-wordmark{width:auto!important;height:48px!important;max-width:180px!important}
+.mira-topbar .mira-brand-name{color:#10233f!important}
+.mira-topbar .mira-brand-tag{color:#07823f!important}
+.mira-topbar .mira-wm-wrap{border-left:1px solid #dfe9e2!important}
+@media(max-width:920px){.mira-topbar>a img{height:46px!important;max-width:150px!important}.mira-topbar .mira-logo-static{--s:46px!important;height:46px!important}.mira-topbar .mira-logo-static img{height:46px!important}.mira-topbar .mira-wordmark{height:42px!important;max-width:140px!important}.mira-topbar .mira-nav .mira-lang-btn{width:100%!important}}
+@media(max-width:480px){.mira-topbar>a{gap:7px!important}.mira-topbar>a img{height:42px!important;max-width:118px!important}.mira-topbar .mira-logo-static{--s:42px!important;height:42px!important}.mira-topbar .mira-logo-static img{height:42px!important;max-width:52px!important}.mira-topbar .mira-wordmark{height:38px!important;max-width:104px!important}}
+@media(max-width:360px){.mira-topbar>a img{max-width:96px!important}.mira-topbar .mira-wordmark{max-width:88px!important}}
+`;document.head.appendChild(s);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(fix,30));else setTimeout(fix,30);})();
+
+/* Mira legal safeguards v15: footer links, form consent, honest claims */
+(()=>{const run=()=>{
+const footer=document.querySelector('footer');
+if(footer&&!footer.querySelector('.mira-legal-links')){const d=document.createElement('div');d.className='mira-legal-links';d.style.cssText='display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;align-items:center;padding:14px 16px;margin-top:10px;border-top:1px solid rgba(127,160,140,.35);font-size:14px';d.innerHTML='<a href="/privacy.html" style="color:inherit;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center">Privacy Policy · গোপনীয়তা নীতি</a><a href="/terms.html" style="color:inherit;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center">Terms · শর্তাবলি</a>';footer.appendChild(d);}
+document.querySelectorAll('form').forEach(form=>{if(form.querySelector('.mira-consent'))return;const label=document.createElement('label');label.className='mira-consent';label.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:15px;line-height:1.5;cursor:pointer;text-align:left';const cb=document.createElement('input');cb.type='checkbox';cb.name='privacy_terms_consent';cb.value='agreed';cb.required=true;cb.style.cssText='width:22px;height:22px;min-width:22px;margin-top:2px;accent-color:#07823f';const span=document.createElement('span');span.innerHTML='আমি <a href="/privacy.html" target="_blank" rel="noopener">গোপনীয়তা নীতি</a> ও <a href="/terms.html" target="_blank" rel="noopener">শর্তাবলিতে</a> সম্মত / I agree to the Privacy Policy and Terms.';label.appendChild(cb);label.appendChild(span);const submit=form.querySelector('button[type="submit"],input[type="submit"],button:not([type])');if(submit)form.insertBefore(label,submit);else form.appendChild(label);form.removeAttribute('novalidate');form.addEventListener('submit',e=>{if(!cb.checked){e.preventDefault();e.stopImmediatePropagation();cb.setCustomValidity('অনুগ্রহ করে গোপনীয়তা নীতি ও শর্তাবলিতে সম্মত হোন / Please agree to the Privacy Policy and Terms.');cb.reportValidity();cb.focus();}else{cb.setCustomValidity('');}},true);cb.addEventListener('change',()=>cb.setCustomValidity(''));});
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||['SCRIPT','STYLE','TEXTAREA'].includes(p.tagName))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(n=>{let t=n.nodeValue;const o=t;t=t.replace(/Verified Service/gi,'Mira International Service').replace(/ভেরিফাইড সার্ভিস/g,'Mira International সার্ভিস').replace(/100%\s*(?:guarantee|গ্যারান্টি)/gi,'যত্নসহকারে সার্ভিস');if(t!==o)n.nodeValue=t;});
+};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(run,40));else setTimeout(run,40);})();
