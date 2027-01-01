@@ -235,3 +235,42 @@ items.forEach(e=>e.classList.add('mira-reveal'));
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('mira-in');io.unobserve(x.target);}}),{threshold:.06});items.forEach(e=>io.observe(e));}else items.forEach(e=>e.classList.add('mira-in'));
 setTimeout(()=>items.forEach(e=>e.classList.add('mira-in')),2600);
 };if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(run,80));else setTimeout(run,80);})();
+
+/* Mira premium motion graphics v23: attractive, pro, not cheap */
+(()=>{const run=()=>{if(document.getElementById('mira-motion-v23'))return;const s=document.createElement('style');s.id='mira-motion-v23';s.textContent=`
+@keyframes miraFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes miraOrb{0%{transform:translate(0,0) scale(1)}50%{transform:translate(46px,-34px) scale(1.14)}100%{transform:translate(-30px,26px) scale(.94)}}
+@keyframes miraShine{0%{transform:translateX(-160%) skewX(-18deg)}55%,100%{transform:translateX(240%) skewX(-18deg)}}
+@keyframes miraGradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes miraPulseRing{0%{box-shadow:0 0 0 0 rgba(16,185,129,.45)}70%{box-shadow:0 0 0 16px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+@keyframes miraBarGrow{0%,100%{transform:scaleX(.72)}50%{transform:scaleX(1)}}
+.mira-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px);opacity:.55;z-index:0;animation:miraOrb 13s ease-in-out infinite alternate}
+.mira-orb-a{width:340px;height:340px;right:-90px;top:-120px;background:radial-gradient(circle,rgba(52,211,153,.55),rgba(52,211,153,0) 68%)}
+.mira-orb-b{width:260px;height:260px;left:-80px;bottom:-110px;background:radial-gradient(circle,rgba(250,204,21,.4),rgba(250,204,21,0) 68%);animation-delay:-4s}
+.mira-orb-c{width:180px;height:180px;left:44%;top:12%;background:radial-gradient(circle,rgba(56,189,248,.38),rgba(56,189,248,0) 68%);animation-delay:-8s}
+.mira-hero-motion{position:relative!important;overflow:hidden!important;isolation:isolate}
+.mira-hero-motion>*{position:relative;z-index:1}
+.hero h1,.corp-hero h1,main>section:first-of-type h1{background:linear-gradient(92deg,#fff 18%,#a7f3d0 42%,#fde68a 58%,#fff 82%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:miraGradient 7s ease infinite}
+main section h2{position:relative;padding-bottom:14px}
+main section h2::after{content:'';position:absolute;left:0;bottom:0;width:76px;height:4px;border-radius:99px;background:linear-gradient(90deg,#065f46,#10b981,#facc15);transform-origin:left;animation:miraBarGrow 3.6s ease-in-out infinite}
+.mira-topbar .mira-nav a{position:relative}
+.mira-topbar .mira-nav a::after{content:'';position:absolute;left:15px;right:15px;bottom:6px;height:3px;border-radius:99px;background:linear-gradient(90deg,#059669,#facc15);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.mira-topbar .mira-nav a:hover::after,.mira-topbar .mira-nav a.mira-active::after{transform:scaleX(1)}
+.mira-call-btn,.btn,.button,main button[type=submit],form button{position:relative!important;overflow:hidden!important}
+.mira-call-btn::after,.btn::after,.button::after{content:'';position:absolute;top:0;bottom:0;width:42%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:miraShine 3.8s ease-in-out infinite;pointer-events:none}
+.card,.pillar,.quote-card,.service-card,main article{position:relative;overflow:hidden;will-change:transform}
+.card::before,.pillar::before,.quote-card::before,.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#065f46,#10b981,#facc15);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:2}
+.card:hover::before,.pillar:hover::before,.quote-card:hover::before,.service-card:hover::before{transform:scaleX(1)}
+.card img,.pillar img,main article img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover img,.pillar:hover img,main article:hover img{transform:scale(1.05)}
+.stat strong,.stat b{background:linear-gradient(90deg,#065f46,#10b981,#d97706);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:miraGradient 6s ease infinite}
+footer a{transition:transform .25s ease,color .25s ease;display:inline-block}
+footer a:hover{transform:translateX(4px);color:#a7f3d0!important}
+a[href*="wa.me"],a[href*="whatsapp"]{animation:miraPulseRing 2.6s ease-out infinite}
+.mira-float{animation:miraFloat 5.5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.mira-orb,.mira-float{display:none}*{animation:none!important}}
+`;document.head.appendChild(s);
+const hero=document.querySelector('.corp-hero,.hero,main>section');if(hero&&!hero.querySelector('.mira-orb')){hero.classList.add('mira-hero-motion');['a','b','c'].forEach(k=>{const o=document.createElement('span');o.className='mira-orb mira-orb-'+k;o.setAttribute('aria-hidden','true');hero.appendChild(o);});}
+document.querySelectorAll('.card,.pillar,.quote-card,.service-card').forEach((c,i)=>{c.style.transitionDelay=((i%4)*55)+'ms';
+if(matchMedia('(hover:hover)').matches){c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateX('+(-y*4).toFixed(2)+'deg) rotateY('+(x*5).toFixed(2)+'deg) translateY(-6px)';});c.addEventListener('mouseleave',()=>{c.style.transform='';});}});
+};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(run,140));else setTimeout(run,140);})();
